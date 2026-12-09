@@ -335,7 +335,16 @@ function seg(id,key,opts,labels={}){
   el.onclick=e=>{const b=e.target.closest('button');if(!b)return;S[key]=b.dataset.v;[...el.children].forEach(c=>c.setAttribute('aria-pressed',c===b));render();};
 }
 seg('fProg','prog',["Consolidado","Gerencial","Operacional","Massima"],{Consolidado:"Gerencial + Operacional",Gerencial:"Escola Gerencial",Operacional:"Escola Operacional",Massima:"Massima"});
-seg('fMarca','marca',["Conjunto",...BR]);
+/* Massima só tem despesas da Spoleto: nesse programa o filtro de marca mostra apenas Spoleto */
+const MASSIMA_MARCAS=["Spoleto"];let marcaAntes="Conjunto";
+function drawMarca(){
+  const opts=S.prog==="Massima"?MASSIMA_MARCAS:["Conjunto",...BR];
+  if(S.prog==="Massima"){if(!opts.includes(S.marca)){marcaAntes=S.marca;S.marca=opts[0];}}
+  else if(S._mas){S.marca=marcaAntes;}
+  S._mas=S.prog==="Massima";
+  seg('fMarca','marca',opts);
+}
+drawMarca();
 const progs=()=>S.prog==="Consolidado"?ESCOLAS:[S.prog];
 const brands=()=>S.marca==="Conjunto"?BR:[S.marca];
 const rowsF=(ps=progs(),bs=null)=>D.rows.filter(r=>ps.includes(r.p)&&(bs?bs.includes(r.m):(S.marca==="Conjunto"||r.m===S.marca)));
@@ -404,6 +413,7 @@ function bullet(el,items){
   el.innerHTML=`<svg viewBox="0 0 ${w} ${h+4}" height="${h+4}">${g}</svg>`;}
 
 function render(){
+  drawMarca();
   const ps=progs(),bs=brands();
   const progTxt=S.prog==="Consolidado"?"Gerencial + Operacional":PNAME[S.prog], marcaTxt=S.marca==="Conjunto"?"todas as marcas":S.marca;
   document.getElementById('insSub').textContent=`${progTxt} · ${marcaTxt}`;
@@ -420,7 +430,7 @@ function render(){
   document.getElementById('kpis').innerHTML=K.map((k,i)=>`<div class="kpi"><div class="l">${k[0]}</div><div class="v${i===4?' sm':''}">${k[1]}</div><div class="s">${k[2]}</div></div>`).join('');
 
   /* bullet */
-  bullet(document.getElementById('cBullet'),(S.marca==="Conjunto"?BR.map(b=>({n:b,c:col(b),o:orc(ps,[b]),r:real(ps,[b])})):[...PROGS,"Total"].map(p=>{const pp=p==="Total"?PROGS:[p];return {n:p,lab:p==="Total"?"Total":p==="Massima"?"Massima":p==="Gerencial"?"Gerencial":"Operac.",c:col(S.marca),o:orc(pp,[S.marca]),r:real(pp,[S.marca])};})).filter(d=>d.o||d.r));
+  bullet(document.getElementById('cBullet'),(S.marca==="Conjunto"?BR.map(b=>({n:b,c:col(b),o:orc(ps,[b]),r:real(ps,[b])})):(S.prog==="Massima"?["Massima"]:[...PROGS,"Total"]).map(p=>{const pp=p==="Total"?PROGS:[p];return {n:p,lab:p==="Total"?"Total":p==="Massima"?"Massima":p==="Gerencial"?"Gerencial":"Operac.",c:col(S.marca),o:orc(pp,[S.marca]),r:real(pp,[S.marca])};})).filter(d=>d.o||d.r));
 
   /* usage matrix */
   const cell=(o,r,l)=>{if(!o)return `<td data-l="${l}">${r?`<span class="muted">sem orçado</span><div class="muted" style="font-size:11px;margin-top:3px">${kbrl(r)} realizado</div>`:'<span class="muted">—</span>'}</td>`;
@@ -492,12 +502,14 @@ function render(){
       const sp=br.find(d=>d.b==="Spoleto");if(sp)I.push(`<b>Spoleto</b> responde por <b>${pct(sp.r/br.reduce((a,d)=>a+d.r,0))}</b> do realizado das marcas.`);}
   }else{
     const d=br.find(x=>x.b===S.marca);
-    I.push(`<b>${S.marca}</b> usou <b>${pct(d.u,1)}</b> do orçado em ${progTxt} (${brl(d.r)} de ${brl(d.o)}).`);
+    if(!I.length)I.push(`<b>${S.marca}</b> usou <b>${pct(d.u,1)}</b> do orçado em ${progTxt} (${brl(d.r)} de ${brl(d.o)}).`);
     const pu=PROGS.filter(p=>orc([p],[S.marca])>0).map(p=>`${PNAME[p]}: <b>${pct(real([p],[S.marca])/orc([p],[S.marca]),1)}</b>`);
     I.push(`Uso do orçado por programa — ${pu.join(' · ')}.`);
-    const all=BR.reduce((a,b)=>a+real(ps,[b]),0);if(all)I.push(`Representa <b>${pct(d.r/all,1)}</b> do realizado de todas as marcas no recorte.`);
+    const all=BR.reduce((a,b)=>a+real(ps,[b]),0);if(all&&d.r<all-0.01)I.push(`Representa <b>${pct(d.r/all,1)}</b> do realizado de todas as marcas no recorte.`);
   }
   if(catArr.length>1&&Re)I.push(`<b>${catArr[0][0]}</b> e <b>${catArr[1][0]}</b> somam <b>${pct((catArr[0][1]+catArr[1][1])/Re)}</b> das despesas.`);
+  if(S.prog==="Massima"){const MM=D.rows.filter(r=>r.p==="Massima"&&bs.includes(r.m)&&r.mod!=null);const mm={};MM.forEach(r=>mm[r.mod]=(mm[r.mod]||0)+r.v);
+    const top=Object.entries(mm).sort((a,b)=>b[1]-a[1])[0];if(top)I.push(`Módulo mais caro do Massima: <b>Módulo ${top[0]}</b> (${brl(top[1])}).`);}
   const mt=mods.map(m=>[ml(m),sum(G.filter(r=>r.niv===m[0]&&r.mod===m[1]))]).sort((a,b)=>b[1]-a[1]);
   if(I.length<4&&mt[0][1]&&ps.includes("Gerencial"))I.push(`Módulo mais caro da Gerencial: <b>${mt[0][0]}</b> (${brl(mt[0][1])}).`);
   document.getElementById('insights').innerHTML=I.slice(0,4).map(t=>`<div class="ins">${t}</div>`).join('');
