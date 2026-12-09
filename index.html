@@ -1,1506 +1,462 @@
 <!DOCTYPE html>
-<html lang="pt-br">
-
+<html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Escola Operacional 2026</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-<link href="https://fonts.googleapis.com/css2?family=Zen+Dots&family=Noto+Serif+JP:wght@700&display=swap" rel="stylesheet">
-
-  <style>
-
-body {
-  font-family: Verdana, sans-serif;
-  background: #7E57A0;
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Análise Orçamentária · Escolas 2026</title>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f4f5f7; --surface:#ffffff; --surface-2:#f8f9fb; --border:#e3e6eb; --grid:#eceef2;
+  --text:#16191f; --text-2:#5c6370; --text-3:#8a909b;
+  --accent:#0e3d7e; --accent-soft:#e8f0fb;
+  --s1:#257de0; --s2:#f47230; --s3:#00b894; --s4:#f2a600;
+  --good:#0aac23; --bad:#dc3c3d; --warn:#fbb315; --none:#c3c8d0;
+  --seq1:#84b9f3; --seq2:#1b64be;
+  --shadow:0 1px 2px rgba(16,24,40,.04),0 1px 3px rgba(16,24,40,.06);
 }
-.logo-ASA {
-
-  position: fixed;
-
-  top: 01px;
-  left: 100px;
-
-  width: 300px;
-
-  z-index: 999999;
-
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#111214; --surface:#1a1b1e; --surface-2:#202226; --border:#2c2e33; --grid:#2a2c31;
+  --text:#efefef; --text-2:#a4a8b0; --text-3:#7b8088;
+  --accent:#84b9f3; --accent-soft:#1d2a3d;
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05;
+  --none:#4a4d54; --seq1:#1757ac; --seq2:#6aabf1;
+  --shadow:none;
 }
-.container{
-
-  max-width:1200px;
-  margin:30px auto;
-
-  background:white;
-
-  border-radius:30px;
-
-  padding:20px 70px 70px;
-
-  box-shadow:0 20px 60px rgba(0,0,0,.10);
-
-}
-
-h1 {
-
-  text-align: center;
-
-  font-size: 48px;
-
-  margin-bottom: 30px;
-
-  font-family:
-  'Noto Serif JP',
-  serif;
-
-  color: #1f3c5c;
-
-  letter-spacing: -2px;
-
-}
-
-    .termo-box {
-      background: #f8f9fa;
-      border-left: 6px solid #6A1B9A;
-      padding: 30px;
-      border-radius: 15px;
-      line-height: 1.8;
-      max-width: 900px;
-      margin: auto;
-    }
-
-    .termo-buttons {
-      display: flex;
-      gap: 20px;
-      margin-top: 30px;
-    }
-
-    .btn {
-      flex: 1;
-      padding: 16px;
-      border: none;
-      border-radius: 10px;
-      font-size: 16px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    .btn-aceito {
-      background: #2e7d32;
-      color: white;
-    }
-
-    .btn-nao {
-      background: #d32f2f;
-      color: white;
-    }
-
-    .formulario {
-      display: none;
-      margin-top: 40px;
-    }
-
-.form-grid {
-
-  display: flex;
-  gap: 50px;
-
-  align-items: flex-start;
-
-}
-
-
-/* =========================
-   NOVO LAYOUT DO FORMULÁRIO
-   ========================= */
-
-.evento-topo {
-  width: 100%;
-  margin-bottom: 35px;
-}
-
-.evento-titulo {
-  text-align: center;
-
-  /* Espaço entre o topo da página e o título */
-  margin-top: 35px;
-  margin-bottom: 30px;
-
-  /* Destaque do título */
-  background: #f8fbf9;
-  border: 2px solid #6A1B9A;
-  border-radius: 22px;
-
-  padding: 22px 30px;
-
-  box-shadow: 0 6px 18px rgba(0,0,0,.06);
-}
-
-.evento-titulo h2 {
-  color: #1f3c5c;
-  font-size: 36px;
-  margin: 0;
-  line-height: 1.2;
-}
-
-.evento-titulo .marca-evento {
-  color: #6A1B9A;
-  font-size: 28px;
-  font-weight: bold;
-}
-
-.evento-titulo .ano-evento {
-  color: #1f3c5c;
-  font-size: 28px;
-  font-weight: bold;
-}
-
-.objetivo-evento {
-  background: #f5f7fa;
-  padding: 22px 28px;
-  border-radius: 16px;
-  margin-bottom: 25px;
-}
-
-.objetivo-evento strong {
-  font-size: 19px;
-}
-
-.objetivo-evento p {
-  margin: 10px 0 0;
-  font-size: 18px;
-  line-height: 1.7;
-}
-
-.info-evento {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-}
-
-.info-card {
-  background: white;
-  border: 1px solid #e5e7eb;
-  border-radius: 16px;
-  padding: 20px;
-  box-sizing: border-box;
-}
-
-.info-card strong {
-  font-size: 18px;
-  color: #1f1f1f;
-}
-
-.info-card p {
-  margin-top: 10px;
-  margin-bottom: 0;
-  font-size: 16px;
-  line-height: 1.6;
-}
-
-.inscricao-area {
-  width: 100%;
-  background: #F3E8FF;
-  border-radius: 20px;
-  padding: 25px;
-  box-sizing: border-box;
-}
-
-.prazo-inscricao {
-  background: #fff3f3;
-  border: 2px solid #d62828;
-  border-radius: 16px;
-  padding: 16px 20px;
-  margin-bottom: 25px;
-  text-align: center;
-}
-
-.prazo-inscricao p {
-  color: #d62828;
-  font-size: 20px;
-  font-weight: bold;
-  margin: 0;
-  line-height: 1.5;
-}
-
-
-/* CELULAR */
-
-@media (max-width: 900px) {
-
-  .info-evento {
-    grid-template-columns: 1fr;
-  }
-
-  .evento-titulo h2 {
-    font-size: 30px;
-  }
-
-  .evento-titulo .marca-evento,
-  .evento-titulo .ano-evento {
-    font-size: 24px;
-  }
-
-  .objetivo-evento {
-    padding: 20px;
-  }
-
-  .info-card {
-    padding: 18px;
-  }
-
-  .inscricao-area {
-    padding: 15px;
-  }
-
-}
-    .mensagem {
-
-  background: #f8f9fa;
-  border-left: 6px solid #2e7d32;
-  padding: 30px;
-  border-radius: 18px;
-
-  line-height: 2;
-  font-size: 20px;
-
-  width: 100%;
-  box-sizing: border-box;
-
-  height: auto;
-  min-height: 420px;
-
-  overflow-wrap: break-word;
-
-}
-
-.form-direita {
-
-  flex: 1;
-
-}
-
-.mensagem-coluna {
-
-  flex: 1;
-
-}
-
-input:not([type="radio"]):not([type="checkbox"]),
-select {
-  width: 100%;
-  padding: 15px;
-  margin-top: 15px;
-  border: 1px solid #ccc;
-  border-radius: 10px;
-  box-sizing: border-box;
-  font-size: 16px;
-}
-
-
-    input[readonly] {
-      background: #eef5ff;
-      font-weight: bold;
-      color: #1f3c5c;
-    }
-
-    button.enviar {
-      width: 100%;
-      padding: 16px;
-      margin-top: 30px;
-      border: none;
-      border-radius: 10px;
-      background: #2e7d32;
-      color: white;
-      font-size: 18px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    h3 {
-      margin-top: 25px;
-      margin-bottom: 15px;
-      background: #eef5ff;
-      border-left: 5px solid #4a90e2;
-      padding: 14px 18px;
-      border-radius: 10px;
-      color: #1f3c5c;
-      font-size: 16px;
-      font-weight: bold;
-      line-height: 1.5;
-    }
-
-
-.radio-group label {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: 15px;
-}
-
-.radio-group input[type="radio"] {
-  width: auto;
-  padding: 0;
-  margin: 0;
-  flex-shrink: 0;
-}
-
-
-@media (max-width: 900px) {
-
-  /* =========================
-     AJUSTES GERAIS DO CELULAR
-     ========================= */
-
-  * {
-    box-sizing: border-box;
-  }
-
-  html,
-  body {
-    width: 100%;
-    max-width: 100%;
-    overflow-x: hidden;
-    margin: 0;
-  }
-
-
-  /* =========================
-     CAPA INICIAL
-     ========================= */
-
-  #capaInicial {
-    width: calc(100% - 20px) !important;
-    max-width: 100% !important;
-    min-height: calc(100vh - 20px) !important;
-
-    margin: 10px auto !important;
-
-    padding: 25px 18px 30px !important;
-
-    border-radius: 22px !important;
-
-    overflow: hidden;
-  }
-
-
-  /* Capa passa para uma coluna */
-
-  #capaInicial .capa-grid {
-    display: grid !important;
-    grid-template-columns: 1fr !important;
-
-    gap: 25px !important;
-
-    width: 100% !important;
-    max-width: 100% !important;
-
-    margin: 0 auto !important;
-  }
-
-
-  /* Impede qualquer coluna de estourar a tela */
-
-  #capaInicial .capa-grid > div {
-    width: 100% !important;
-    max-width: 100% !important;
-    min-width: 0 !important;
-
-    box-sizing: border-box;
-  }
-
-
-  /* =========================
-     LOGO
-     ========================= */
-
-  #capaInicial .capa-grid img {
-    width: 190px !important;
-    max-width: 80% !important;
-    height: auto !important;
-
-    margin-bottom: 12px !important;
-  }
-
-
-  /* =========================
-     TÍTULO PRINCIPAL
-     ========================= */
-
-  #capaInicial h1 {
-    font-size: 38px !important;
-    line-height: 1.05 !important;
-
-    letter-spacing: -1px !important;
-
-    margin: 0 !important;
-
-    text-align: center !important;
-
-    overflow-wrap: break-word;
-  }
-
-
-  /* Asa Açai */
-
-  #capaInicial h1 span {
-    font-size: 27px !important;
-    line-height: 1.15 !important;
-  }
-
-
-  /* =========================
-     CAIXA DE INFORMAÇÕES
-     ========================= */
-
-  #capaInicial .capa-grid > div:last-child {
-    width: 100% !important;
-    max-width: 100% !important;
-
-    padding: 22px 18px !important;
-
-    border-radius: 18px !important;
-
-    box-sizing: border-box;
-  }
-
-
-  /* Bem-vindo */
-
-  #capaInicial .capa-grid > div:last-child p:first-child {
-    font-size: 19px !important;
-    line-height: 1.4 !important;
-  }
-
-
-  /* Textos da caixa */
-
-  #capaInicial .capa-grid > div:last-child p {
-    font-size: 16px !important;
-    line-height: 1.55 !important;
-  }
-
-
-  /* =========================
-     BOTÃO
-     ========================= */
-
-  #capaInicial button {
-    width: auto !important;
-    max-width: 100% !important;
-
-    padding: 14px 30px !important;
-
-    font-size: 17px !important;
-
-    white-space: nowrap;
-  }
-
-
-  /* =========================
-     FORMULÁRIO
-     ========================= */
-
-  .form-grid {
-    display: flex !important;
-    flex-direction: column !important;
-
-    gap: 25px !important;
-
-    width: 100% !important;
-    max-width: 100% !important;
-
-    box-sizing: border-box;
-  }
-
-
-  .mensagem-coluna,
-  .form-direita {
-    width: 100% !important;
-    max-width: 100% !important;
-
-    flex: none !important;
-
-    box-sizing: border-box;
-  }
-
-
-  .form-direita input,
-  .form-direita select {
-    width: 100% !important;
-    max-width: 100% !important;
-
-    box-sizing: border-box;
-  }
-
-
-  .mensagem {
-    width: 100% !important;
-    max-width: 100% !important;
-
-    padding: 22px !important;
-
-    font-size: 18px !important;
-
-    box-sizing: border-box;
-  }
-
-
-  .mensagem h2 {
-    font-size: 27px !important;
-  }
-
-
-  h3 {
-    font-size: 17px !important;
-  }
-
-}
-
-  </style>
-
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1360px;margin:0 auto;padding:0 28px 48px}
+header.top{background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:20}
+header.top .wrap{display:flex;align-items:center;gap:16px;padding-top:16px;padding-bottom:16px}
+.logo{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#0e3d7e,#257de0);display:grid;place-items:center;color:#fff;font-weight:700;font-size:15px;letter-spacing:.5px;flex:none}
+.title h1{font-size:18px;margin:0;font-weight:650;letter-spacing:-.01em}
+.title p{margin:2px 0 0;color:var(--text-2);font-size:12.5px}
+.spacer{flex:1}
+.btn{border:1px solid var(--border);background:var(--surface);color:var(--text-2);border-radius:8px;padding:7px 12px;font:inherit;font-size:12.5px;cursor:pointer}
+.btn:hover{color:var(--text);border-color:var(--text-3)}
+.filters{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-end;padding:20px 0 4px}
+.fgroup label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--text-3);margin-bottom:6px;font-weight:600}
+.seg{display:inline-flex;background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:3px;gap:2px}
+.seg button{border:0;background:transparent;color:var(--text-2);font:inherit;font-size:13px;padding:6px 12px;border-radius:6px;cursor:pointer;display:flex;align-items:center;gap:7px;white-space:nowrap}
+.seg button:hover{color:var(--text)}
+.seg button[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.dot{width:9px;height:9px;border-radius:3px;display:inline-block;flex:none}
+.section-h{display:flex;align-items:baseline;gap:12px;margin:30px 0 12px}
+.section-h h2{font-size:15px;margin:0;font-weight:650}
+.section-h span{color:var(--text-3);font-size:12.5px}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:16px}
+.kpi{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow)}
+.kpi .l{font-size:12px;color:var(--text-2);font-weight:500}
+.kpi .v{font-size:26px;font-weight:650;letter-spacing:-.02em;margin-top:4px;font-variant-numeric:tabular-nums}
+.kpi .s{font-size:12px;color:var(--text-3);margin-top:2px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:1.35fr 1fr}
+.g2e{grid-template-columns:1fr 1fr}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px 14px;box-shadow:var(--shadow);min-width:0}
+.card h3{font-size:13.5px;margin:0;font-weight:620}
+.card .sub{font-size:12px;color:var(--text-3);margin:2px 0 10px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--text-2);margin:2px 0 8px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.chart{width:100%;position:relative}
+.chart svg{display:block;width:100%;overflow:visible}
+.chart text{fill:var(--text-2);font-size:11.5px;font-family:inherit}
+.chart .val{fill:var(--text);font-weight:600;font-variant-numeric:tabular-nums}
+.chart .ax{stroke:var(--border)}
+.chart .gl{stroke:var(--grid)}
+.chart .hit{fill:transparent;cursor:default}
+.chart .hit:hover{fill:var(--text);fill-opacity:.04}
+.insights{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.ins{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:10px;padding:12px 14px;font-size:13px;color:var(--text-2)}
+.ins b{color:var(--text);font-weight:620}
+table{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}
+th{font-weight:600;color:var(--text-3);text-transform:uppercase;font-size:10.5px;letter-spacing:.05em;text-align:left;padding:8px 10px;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--surface);z-index:1}
+td{padding:7px 10px;border-bottom:1px solid var(--grid);color:var(--text)}
+td.n,th.n{text-align:right}
+tr:hover td{background:var(--surface-2)}
+.tscroll{max-height:440px;overflow:auto;border-radius:8px}
+.heat{border-radius:5px;padding:3px 0;text-align:center;display:block;min-width:38px}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;padding:2px 7px;border-radius:999px;white-space:nowrap}
+.b-ok{background:rgba(10,172,35,.12);color:#067a19}
+.b-no{background:rgba(220,60,61,.12);color:#b42526}
+.b-vg{background:rgba(251,179,21,.18);color:#8a5d00}
+.b-sr{background:var(--surface-2);color:var(--text-3);border:1px solid var(--border)}
+:root[data-theme="dark"] .b-ok{color:#5fd16f}:root[data-theme="dark"] .b-no{color:#f07c7d}:root[data-theme="dark"] .b-vg{color:#fbc54a}
+.b-inad{background:rgba(220,60,61,.1);color:var(--bad)}
+.toolbar{display:flex;gap:10px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+input.search{border:1px solid var(--border);background:var(--surface-2);color:var(--text);border-radius:8px;padding:7px 11px;font:inherit;font-size:13px;width:260px}
+select{border:1px solid var(--border);background:var(--surface-2);color:var(--text);border-radius:8px;padding:7px 9px;font:inherit;font-size:13px}
+.muted{color:var(--text-3)}
+#tip{position:fixed;pointer-events:none;background:#16191f;color:#fff;border-radius:8px;padding:8px 11px;font-size:12px;line-height:1.5;box-shadow:0 6px 20px rgba(0,0,0,.18);opacity:0;transition:opacity .1s;z-index:50;max-width:280px}
+#tip b{font-weight:600}
+#tip .r{display:flex;justify-content:space-between;gap:16px}
+#tip .k{display:inline-flex;align-items:center;gap:6px;color:#c9ccd2}
+footer{color:var(--text-3);font-size:12px;margin-top:28px;border-top:1px solid var(--border);padding-top:14px}
+.tabs{display:flex;gap:4px;margin-bottom:8px}
+.tabs button{border:0;background:transparent;color:var(--text-3);font:inherit;font-size:12.5px;padding:4px 10px;border-radius:6px;cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--surface-2);color:var(--text);font-weight:600}
+@media (max-width:1100px){.kpis{grid-template-columns:repeat(3,1fr)}.g2,.g2e{grid-template-columns:1fr}.insights{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.wrap{padding:0 14px 40px}.kpis,.insights{grid-template-columns:1fr 1fr}}
+@media print{header.top{position:static}.btn,.filters{display:none}.card,.kpi{break-inside:avoid}}
+</style>
 </head>
-
 <body>
+<style>
+.bullet-row .over{fill:var(--bad)}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;margin-top:6px}
+.c-good{background:rgba(10,172,35,.12);color:#067a19}.c-warn{background:rgba(251,179,21,.2);color:#8a5d00}.c-bad{background:rgba(220,60,61,.12);color:#b42526}
+:root[data-theme="dark"] .c-good{color:#5fd16f}:root[data-theme="dark"] .c-warn{color:#fbc54a}:root[data-theme="dark"] .c-bad{color:#f07c7d}
+.prog{height:8px;border-radius:4px;background:var(--grid);position:relative;min-width:36px;overflow:visible}
+#tUse table{table-layout:fixed}#tUse th:first-child{width:92px}#tUse td{padding:8px 8px}
+.prog i{position:absolute;left:0;top:0;bottom:0;border-radius:4px}
+.prog b{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--text-2);left:100%}
+td .pct{font-weight:600;font-variant-numeric:tabular-nums}
+.kpi .v.sm{font-size:21px}
+</style>
+<header class="top"><div class="wrap">
+  <div class="logo">EG</div>
+  <div class="title"><h1>Análise Orçamentária · Escolas 2026</h1>
+  <p>Escola Gerencial e Escola Operacional — orçado × realizado por marca e no conjunto</p></div>
+  <div class="spacer"></div>
+  <div id="baseInfo" class="muted" style="font-size:12px;text-align:right;line-height:1.35"></div>
+  <label class="btn" for="fileIn" title="Pré-visualizar outra planilha neste navegador">⇪ Carregar planilha</label>
+  <input type="file" id="fileIn" accept=".xlsx" hidden>
+  <button class="btn" id="themeBtn" type="button">◐ Tema</button>
+  <button class="btn" type="button" onclick="window.print()">Imprimir / PDF</button>
+</div></header>
 
-<div class="container" id="capaInicial" style="
-  min-height:calc(100vh - 60px);
-  box-sizing:border-box;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  margin:30px auto;
-  padding:35px 55px 35px;
-">
+<main class="wrap">
+  <div id="banner" style="display:none;margin-top:16px;padding:10px 14px;border-radius:10px;font-size:13px;border:1px solid var(--border);background:var(--surface)"></div>
+  <div class="filters">
+    <div class="fgroup"><label>Programa</label><div class="seg" id="fProg"></div></div>
+    <div class="fgroup"><label>Marca</label><div class="seg" id="fMarca"></div></div>
+  </div>
 
-  <!-- ÁREA PRINCIPAL -->
- <div class="capa-grid" style="
-  display:grid;
-  grid-template-columns:0.9fr 1.1fr;
-  gap:50px;
-  align-items:center;
-  width:100%;
-">
+  <div class="kpis" id="kpis"></div>
 
-    <!-- ESQUERDA: LOGO + TÍTULO -->
-    <div style="
-      text-align:center;
-    ">
+  <div class="section-h"><h2>Destaques</h2><span id="insSub"></span></div>
+  <div class="insights" id="insights"></div>
 
-      <img
-        src="Logo ASA.png"
-        style="
-          width:280px;
-          margin-bottom:15px;
-        "
-      >
+  <div class="section-h"><h2>Orçamento</h2><span>Orçado × realizado por associação</span></div>
+  <div class="grid" style="grid-template-columns:1fr 1.25fr">
+    <div class="card"><h3>Orçado × realizado por marca</h3><div class="sub">Barra cheia = realizado · faixa clara = orçado · traço = limite do orçamento</div>
+      <div class="chart" id="cBullet"></div></div>
+    <div class="card"><h3>% do orçamento utilizado</h3><div class="sub">Por marca e programa</div>
+      <div id="tUse"></div>
+      <div class="legend" style="margin-top:12px"><span><span class="chip c-good">● Até 80%</span></span><span><span class="chip c-warn">▲ 80–100%</span></span><span><span class="chip c-bad">✕ Acima de 100%</span></span></div></div>
+  </div>
 
-      <h1 style="
-        font-size:52px;
-        font-weight:700;
-        color:#1f3c5c;
-        letter-spacing:-2px;
-        line-height:1.1;
-        margin:0;
-      ">
-        Escola Operacional
-        <br>
+  <div class="section-h"><h2>Para onde vai o dinheiro</h2><span>Despesas realizadas por categoria</span></div>
+  <div class="grid g2e">
+    <div class="card"><h3>Despesas por categoria</h3><div class="sub" id="catSub"></div>
+      <div class="chart" id="cCat"></div></div>
+    <div class="card"><h3>Categoria × marca</h3><div class="sub">Realizado em R$ mil — cor mais intensa = maior gasto</div>
+      <div class="tscroll" id="tCat"></div></div>
+  </div>
 
-        <span style="
-          color:#6A1B9A;
-          font-size:38px;
-        ">
-          Asa Açai
-        </span>
+  <div class="section-h"><h2>Escola Gerencial por módulo</h2><span>Lançamentos com módulo identificado · respeita o filtro de marca</span></div>
+  <div class="grid g2">
+    <div class="card"><h3>Despesas por módulo</h3><div class="sub">Ini = Iniciante · Av = Avançado · empilhado por marca</div>
+      <div class="legend" id="lgMod"></div><div class="chart" id="cMod"></div></div>
+    <div class="card"><h3>São Paulo × Rio de Janeiro</h3><div class="sub">Despesas por praça em cada módulo</div>
+      <div class="legend" id="lgPr"></div><div class="chart" id="cPr"></div></div>
+  </div>
 
-        <span style="
-          color:#1f3c5c;
-          font-size:38px;
-        ">
-          | 2026
-        </span>
-      </h1>
-
+  <div class="section-h"><h2>Lançamentos</h2><span>Detalhe da aba “Dados”</span></div>
+  <div class="card">
+    <div class="toolbar">
+      <input class="search" id="q" placeholder="Buscar módulo, categoria ou associação…">
+      <select id="fCat"><option value="">Todas as categorias</option></select>
+      <span class="muted" id="lCount"></span>
     </div>
-
-
-    <!-- DIREITA: INFORMAÇÕES -->
-    <div style="
-      background:#f5f7fa;
-      padding:30px;
-      border-radius:22px;
-      box-shadow:0 8px 25px rgba(0,0,0,.07);
-      text-align:center;
-    ">
-
-<p style="
-  margin:0;
-  font-size:24px;
-  color:#1f3c5c;
-  font-weight:600;
-  line-height:1.4;
-">
-  🫐 Bem-vindo(a) à experiência da Escola Operacional
-  <span style="color:#6A1B9A;">
-    Asa Açai
-  </span>.
-</p>
-
-<hr style="
-  border:none;
-  border-top:1px solid #dfe3e8;
-  margin:22px 0;
-">
-
-<p style="
-  margin:0;
-  font-size:20px;
-  color:#555;
-  line-height:1.6;
-">
-  Desenvolvendo colaboradores para fortalecer a operação
-  e elevar a excelência em cada restaurante.
-</p>
-
-      <hr style="
-        border:none;
-        border-top:1px solid #dfe3e8;
-        margin:22px 0;
-      ">
-
-      <p style="
-        margin:0;
-        font-size:19px;
-        color:#555;
-        line-height:1.7;
-      ">
-Uma jornada dedicada às mudanças atuais da Asa Açai, aos lançamentos e à 
-apresentação dos novos processos operacionais, promovendo o alinhamento 
-e a atualização dos nossos multiplicadores.
-        <br><br>
-
-        <strong>
-          Inscreva-se e participe do treinamento.
-        </strong>
-      </p>
-
-    </div>
-
+    <div class="tscroll" id="tLanc" style="max-height:480px"></div>
   </div>
 
-
-  <!-- BOTÃO CENTRAL -->
-  <div style="
-    text-align:center;
-    margin-top:30px;
-  ">
-
-    <button
-      onclick="iniciarFormulario()"
-      style="
-        background:#6A1B9A;
-        color:white;
-        border:none;
-        padding:16px 50px;
-        border-radius:15px;
-        font-size:20px;
-        font-weight:bold;
-        cursor:pointer;
-        box-shadow:0 10px 30px rgba(20,83,45,.30);
-        transition:.3s;
-      "
-    >
-      Iniciar inscrição
-    </button>
-
-  </div>
-
-</div>
-
-<div id="termo1" style="display:none; background:#F3E8FF; min-height:100vh; padding-top:30px;">
-  <div style="text-align:center;">
-
-    <h1 style="
-      display:inline-block;
-      background:white;
-      padding:20px 40px;
-      border-radius:20px;
-      box-shadow:0 8px 20px rgba(0,0,0,.08);
-    ">
-      Termo de ciência do uso de dados
-    </h1>
-
-<div style="
-max-width:900px;
-margin:30px auto;
-background:white;
-padding:30px;
-border-radius:20px;
-box-shadow:0 8px 20px rgba(0,0,0,.08);
-">
-
-<h3 style="
-margin:0 0 15px;
-background:none;
-border:none;
-padding:0;
-font-size:24px;
-color:#1f3c5c;
-">
-ℹ️ Finalidade do formulário
-</h3>
-
-<p style="
-margin:0;
-font-size:20px;
-line-height:1.8;
-color:#555;
-">
-Esse formulário confirma sua inscrição para o evento.
-As informações coletadas serão utilizadas para cadastro,
-gestão e organização do evento.
-</p>
-
-</div>
-
-      <div class="termo-buttons">
-
-        <button class="btn btn-aceito" onclick="abrirTermo2()">
-          Aceito
-        </button>
-
-        <button class="btn btn-nao" onclick="alert('É necessário aceitar o termo.')">
-          Não aceito
-        </button>
-
-      </div>
-
-    </div>
-
-  </div>
-
-  <div id="termo2" style="display:none; background:#F3E8FF; min-height:100vh; padding-top:30px;">
-
-<h1 style="
-  text-align:center;
-  color:#1f3c5c;
-  font-size:38px;
-  margin:0 0 10px;
-  font-family:'Noto Serif JP', serif;
-">
-</h1>
-
-<p style="
-  font-size:18px;
-  color:#666;
-  text-align:center;
-  margin:0 auto 30px;
-  line-height:1.6;
-">
-     <div class="termo-box">
-
-<h3 style="
-margin-top:0;
-margin-bottom:20px;
-font-size:24px;
-color:#1f3c5c;
-">
-📋 Condições de participação
-</h3>
-
-<p style="
-font-size:20px;
-line-height:1.8;
-color:#555;
-margin:0;
-">
-A participação no evento implica concordância com as regras de hospedagem, alimentação e deslocamento.
-</p>
-      <div class="termo-buttons">
-
-        <button class="btn btn-aceito" onclick="abrirFormulario()">
-          Aceito
-        </button>
-
-        <button class="btn btn-nao" onclick="alert('É necessário aceitar as regras.')">
-          Não aceito
-        </button>
-
-      </div>
-
-    </div>
-
-  </div>
-
-  <div class="formulario" id="formulario" style="background:#F3E8FF; min-height:100vh;">
-
-<!-- =========================
-     INFORMAÇÕES DO EVENTO
-     ========================= -->
-
-<div class="evento-topo">
-
-  <!-- TÍTULO -->
-  <div class="evento-titulo">
-
-    <h2>
-      🫐 Escola Operacional
-    </h2>
-
-    <div class="marca-evento">
-      Asa Açai
-      <span class="ano-evento">| 2026</span>
-    </div>
-
-  </div>
-
-
-  <!-- OBJETIVO -->
-  <div class="objetivo-evento">
-
-    <strong>
-      Objetivo do Escola Operacional.
-    </strong>
-
-    <p>
-      Fortalecer o conhecimento dos operadores sobre a cultura do Grupo Trigo,
-      os aspectos estratégicos que orientam a evolução dos produtos do cardápio
-      e as técnicas de preparo, vendas e atendimento ao cliente,
-      promovendo maior engajamento, excelência operacional e melhores
-      experiências para os clientes.
-    </p>
-
-  </div>
-
-
-  <!-- TRÊS INFORMAÇÕES -->
-  <div class="info-evento">
-
-
-    <!-- LOCAL -->
-    <div class="info-card">
-
-      <strong>
-        📍 Local
-      </strong>
-
-      <p>
-        Cozinha Escola RJ<br>
-        Rua do Carmo, 75<br>
-        Centro - Rio de Janeiro.
-      </p>
-
-    </div>
-
-
-    <!-- CUSTOS DO RESTAURANTE -->
-    <div class="info-card">
-
-      <strong>
-
-• Despesas do Restaurante
-      </strong>
-
-      <p>
-        Deslocamento (aéreo, rodoviário, Uber e afins), hospedagem e
-        jantar.
-      </p>
-
-    </div>
-
-
-    <!-- CUSTOS COBERTOS -->
-    <div class="info-card">
-
-      <strong>
-        ✓ Despesas do Grupo Trigo
-      </strong>
-
-      <p>
-         Almoço e coffee break.
-        
-      </p>
-
-    </div>
-
-  </div>
-
-</div>
-
-
-<!-- =========================
-     ÁREA DE INSCRIÇÃO
-     ========================= -->
-
-<div class="inscricao-area">
-
-
-  <!-- PRAZO -->
-  <div class="prazo-inscricao">
-
-    <p>
-      📅 Inscrições abertas até 04 de novembro.
-      <br>
-      👥 Vagas limitadas: 30 participantes.
-       <br>
-          • Uma vaga por restaurante.
-    </p>
-
-  </div>
-
-<input type="text" id="nome" placeholder="Nome completo">
-
-
-
-<input 
-  type="text"
-  id="cpf"
-  placeholder="CPF"
-  maxlength="14"
-  inputmode="numeric"
-  oninput="let v=this.value.replace(/\D/g,'').slice(0,11); if(v.length>9){v=v.replace(/^(\d{3})(\d{3})(\d{3})(\d{1,2}).*/, '$1.$2.$3-$4')}else if(v.length>6){v=v.replace(/^(\d{3})(\d{3})(\d{1,3}).*/, '$1.$2.$3')}else if(v.length>3){v=v.replace(/^(\d{3})(\d{1,3})/, '$1.$2')} this.value=v"
->
-
-
-
-<input 
-  type="text" 
-  id="nascimento" 
-  placeholder="Data de nascimento (DD/MM/AAAA)"
-  maxlength="10"
-  inputmode="numeric"
-  oninput="let v=this.value.replace(/\D/g,'').slice(0,8); if(v.length>4){v=v.replace(/^(\d{2})(\d{2})(\d{1,4})/, '$1/$2/$3')}else if(v.length>2){v=v.replace(/^(\d{2})(\d{1,2})/, '$1/$2')} this.value=v"
->
-
-
-
-<input 
-  type="text" 
-  id="celular" 
-  placeholder="Celular com DDD"
-  maxlength="15"
-  inputmode="numeric"
-  oninput="let v=this.value.replace(/\D/g,'').slice(0,11); if(v.length>7){v=v.replace(/^(\d{2})(\d{5})(\d{1,4}).*/, '($1) $2-$3')}else if(v.length>2){v=v.replace(/^(\d{2})(\d+)/, '($1) $2')} this.value=v"
->
-
-<input type="text" id="marca" value="ASA AÇAI" readonly>
-
-        <input
-  list="listaRestaurantes"
-  id="restaurante"
-  placeholder="Digite o nome do restaurante"
->
-
-<datalist id="listaRestaurantes">
-
-<!-- T1 - 17/11 e 18/11 -->
-
-<!-- T1 -  17/11 e 18/11 -->
-<option 
-  value="ASA AÇAI - (CIB - FUTURO)" 
-  data-turma="T1" 
-  data-data="17/11 e 18/11"> 
-</option>
-
-<option 
-  value="ASA AÇAI - QUIOSQUE BURLE" 
-  data-turma="T1" 
-  data-data="17/11 e 18/11"> 
-</option>
-
-<option 
-  value="ASA AÇAI - JARDIM BOTÂNICO" 
-  data-turma="T1" 
-  data-data="17/11 e 18/11"> 
-</option>
-
-<option 
-  value="ASA AÇAI - LEBLON" 
-  data-turma="T1" 
-  data-data="17/11 e 18/11"> 
-</option>
-
-<option 
-  value="ASA AÇAI - RUA IPANEMA" 
-  data-turma="T1" 
-  data-data="17/11 e 18/11"> 
-</option>
-
-<option 
-  value="ASA AÇAI - SHOPPING ALDEIA SERRA MALL" 
-  data-turma="T1" 
-  data-data="17/11 e 18/11"> 
-</option>
-
-<option 
-  value="ASA AÇAI - RUA PETROPOLIS" 
-  data-turma="T1" 
-  data-data="17/11 e 18/11"> 
-</option>
-
-<option 
-  value="ASA AÇAI - LARGO DO MACHADO" 
-  data-turma="T1" 
-  data-data="17/11 e 18/11"> 
-</option>
-
-<option 
-  value="ASA AÇAI - EVENTOS RIO" 
-  data-turma="T1" 
-  data-data="17/11 e 18/11"> 
-</option>
-
-<option 
-  value="ASA AÇAI - OLEGÁRIO MACIEL" 
-  data-turma="T1" 
-  data-data="17/11 e 18/11"> 
-</option>
-
-<option 
-  value="ASA AÇAI - QUIOSQUE QUITANDA" 
-  data-turma="T1" 
-  data-data="17/11 e 18/11"> 
-</option>
-
-<option 
-  value="ASA AÇAI - RUA JARDINS" 
-  data-turma="T1" 
-  data-data="17/11 e 18/11"> 
-</option>
-
-<option 
-  value="ASA AÇAI - SHOPPING BALNEARIO CAMBORIU" 
-  data-turma="T1" 
-  data-data="17/11 e 18/11"> 
-</option>
-
-</datalist>
-
-      <input type="email" id="email" placeholder="E-mail do restaurante">
-
-
-          <h3>Você precisa de hospedagem?</h3>
-
-          <label>
-            <input type="radio" name="hospedagem" value="Sim">
-            Sim
-          </label>
-
-          <label>
-            <input type="radio" name="hospedagem" value="Não">
-            Não
-          </label>
-
-        </div>
-
-        <div class="radio-group">
-
-          <h3>
-            Para nos orientar quanto à divisão dos quartos,
-            qual a sua identidade de gênero?
-          </h3>
-
-          <label>
-            <input type="radio" name="genero" value="Feminino">
-            Feminino
-          </label>
-
-          <label>
-            <input type="radio" name="genero" value="Masculino">
-            Masculino
-          </label>
-
-        </div
-
-</datalist>
-
-
-
-        <h3>Turma - Rio de Janeiro</h3>
-
-        <input type="text" id="turma" readonly>
-
-        <h3>Data da participação</h3>
-
-        <input type="text" id="datas" readonly>
-
-        <button class="enviar" onclick="enviar()">
-  Enviar inscrição
-</button>
-
-</div>
-
-</div>
-
-</div>
-
-  </div>
-
-</div>
-
+  <footer>Fonte: planilha “Análise orçamentária – Escolas”. Realizado = soma dos lançamentos da aba “Dados”. Orçado por marca = valores das fórmulas da linha 8 da aba “Dados” (Escola Gerencial / Escola Operacional). Códigos 6112 (CIB) e 6212 (Koni) são agrupados às suas marcas; lançamentos sem marca (ex.: “1131 – Ensino”) entram só no total do conjunto.</footer>
+</main>
+<div id="tip"></div>
 
 <script>
-
-function iniciarFormulario() {
-
-  document
-    .getElementById("capaInicial")
-    .style.display = "none";
-
-  document
-    .getElementById("termo1")
-    .style.display = "block";
-
+const BRANDS=["China In Box","Gendai","Koni","Spoleto"];
+/* ===== Leitor de .xlsx embutido (sem bibliotecas externas) ===== */
+async function inflateRaw(u8){
+  const s=new Blob([u8]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+  return new Uint8Array(await new Response(s).arrayBuffer());
 }
-
-
-function abrirTermo2() {
-
-  document
-    .getElementById("termo1")
-    .style.display = "none";
-
-  document
-    .getElementById("termo2")
-    .style.display = "block";
-
-}
-
-
-function abrirFormulario() {
-
-  document
-    .getElementById("termo2")
-    .style.display = "none";
-
-  const formulario =
-    document.getElementById("formulario");
-
-  formulario.style.display = "block";
-
-  formulario.scrollIntoView({
-    behavior: "smooth"
-  });
-
-}
-
-
-/* =========================
-   RESTAURANTES
-   ========================= */
-
-const restaurantes = {};
-
-const opcoes =
-  document.querySelectorAll("#listaRestaurantes option");
-
-
-opcoes.forEach(opcao => {
-
-  const nome = opcao.value;
-
-  restaurantes[nome] = {
-
-    turma:
-      opcao.dataset.turma || "",
-
-    data:
-      opcao.dataset.data || ""
-
-  };
-
-});
-
-
-const restauranteInput =
-  document.getElementById("restaurante");
-
-
-restauranteInput.addEventListener(
-  "change",
-  preencherDados
-);
-
-
-restauranteInput.addEventListener(
-  "input",
-  preencherDados
-);
-
-
-function preencherDados() {
-
-  const restaurante =
-    restauranteInput.value.trim();
-
-  const info =
-    restaurantes[restaurante];
-
-
-  if (info) {
-
-    document.getElementById("turma").value =
-      info.turma;
-
-    document.getElementById("datas").value =
-      info.data;
-
+async function unzip(buf){
+  const dv=new DataView(buf),u8=new Uint8Array(buf);let e=buf.byteLength-22;
+  while(e>=0&&dv.getUint32(e,true)!==0x06054b50)e--;
+  if(e<0)throw new Error('Arquivo não é um .xlsx válido');
+  const n=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);const files={};const dec=new TextDecoder();
+  for(let i=0;i<n;i++){
+    const method=dv.getUint16(p+10,true),cs=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lo=dv.getUint32(p+42,true);
+    const name=dec.decode(u8.subarray(p+46,p+46+nl));
+    files[name]={method,cs,lo};p+=46+nl+xl+cl;
   }
-
-  else {
-
-    document.getElementById("turma").value = "";
-
-    document.getElementById("datas").value = "";
-
-  }
-
+  return async name=>{const f=files[name];if(!f)return null;
+    const start=f.lo+30+dv.getUint16(f.lo+26,true)+dv.getUint16(f.lo+28,true);const data=u8.subarray(start,start+f.cs);
+    return dec.decode(f.method===0?data:await inflateRaw(data));};
+}
+const xmlp=s=>new DOMParser().parseFromString(s,'application/xml');
+const colIdx=ref=>{let c=0;for(const ch of ref.replace(/\d+/g,''))c=c*26+ch.charCodeAt(0)-64;return c-1;};
+async function readWorkbook(buf){
+  const get=await unzip(buf);
+  const wb=xmlp(await get('xl/workbook.xml')),rels=xmlp(await get('xl/_rels/workbook.xml.rels'));
+  const relMap={};[...rels.getElementsByTagName('Relationship')].forEach(r=>relMap[r.getAttribute('Id')]=r.getAttribute('Target'));
+  const sheets={};[...wb.getElementsByTagName('sheet')].forEach(s=>{
+    const id=s.getAttribute('r:id')||s.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id');
+    let t=relMap[id];t=t.startsWith('/')?t.slice(1):'xl/'+t;sheets[s.getAttribute('name')]=t;});
+  const ssx=await get('xl/sharedStrings.xml');const ss=[];
+  if(ssx)[...xmlp(ssx).getElementsByTagName('si')].forEach(si=>ss.push([...si.getElementsByTagName('t')].map(t=>t.textContent).join('')));
+  return {names:Object.keys(sheets),async sheet(name){
+    const path=sheets[name];if(!path)return null;const doc=xmlp(await get(path));const cells={},rows=[];
+    [...doc.getElementsByTagName('c')].forEach(c=>{
+      const ref=c.getAttribute('r'),t=c.getAttribute('t'),vEl=c.getElementsByTagName('v')[0],fEl=c.getElementsByTagName('f')[0];
+      let v=vEl?vEl.textContent:null;
+      if(t==='s'&&v!==null)v=ss[+v];else if(t==='inlineStr')v=[...c.getElementsByTagName('t')].map(x=>x.textContent).join('');
+      else if(t==='b')v=v==='1';else if(t!=='str'&&t!=='e'&&v!==null&&v!=='')v=+v;
+      const r=+ref.replace(/[A-Z]+/g,'')-1,ci=colIdx(ref);
+      (rows[r]=rows[r]||[])[ci]=v;cells[ref]={v,f:fEl?fEl.textContent:null};});
+    return {rows,cells};}};
 }
 
+/* ===== Converte a planilha no formato do painel ===== */
+const BRAND_BY_CODE={'6011':'Spoleto','6111':'China In Box','6112':'China In Box','6211':'Koni','6212':'Koni','6311':'Gendai','1131':'Ensino (sem marca)'};
+function brandOf(s){s=String(s||'').trim();const c=s.slice(0,4);if(BRAND_BY_CODE[c])return BRAND_BY_CODE[c];
+  const u=s.toUpperCase();if(u.includes('SPOLETO'))return'Spoleto';if(u.includes('CIB')||u.includes('CHINA'))return'China In Box';if(u.includes('KONI'))return'Koni';if(u.includes('GENDAI'))return'Gendai';
+  return 'Outros (sem marca)';}
+const CAT={'hospedagem':'Hospedagem','almoço':'Almoço','almoco':'Almoço','deslocamento':'Deslocamento','coffee break':'Coffee break','coffee':'Coffee break','insumos':'Insumos','aéreo':'Aéreo','aereo':'Aéreo','brinde':'Brinde','brindes e doações':'Brinde','material de apoio':'Material de apoio','terceiros':'Terceiros','jantar':'Jantar'};
+const catOf=s=>{const k=String(s||'').trim().toLowerCase();return CAT[k]||(k?k.charAt(0).toUpperCase()+k.slice(1):'Sem categoria');};
+async function parseOrcamento(buf){
+  const wb=await readWorkbook(buf);
+  const name=wb.names.find(n=>n.trim().toLowerCase()==='dados');if(!name)throw new Error('Aba “Dados” não encontrada na planilha');
+  const {rows:R,cells}=await wb.sheet(name);const rows=[];
+  for(let i=1;i<R.length;i++){const r=R[i];if(!r||!r[0]||typeof r[3]!=='number')continue;
+    const prog=String(r[0]).toUpperCase().includes('GERENCIAL')?'Gerencial':'Operacional';
+    const ref=String(r[2]??'').trim();let mod=null,niv=null,pr=null;
+    const mm=ref.match(/M[óo]d\s*(\d)\s*_\s*(inicia[^_]*|avan[^_]*)\s*_\s*(SP|RJ)/i);
+    if(mm){mod=+mm[1];niv=/^inic/i.test(mm[2])?'Iniciante':'Avançado';pr=mm[3].toUpperCase();}
+    rows.push({p:prog,m:brandOf(r[1]),mod,niv,pr,c:catOf(r[4]),v:Math.round(r[3]*100)/100,cod:String(r[1]||'').trim(),ref});}
+  if(!rows.length)throw new Error('Nenhum lançamento encontrado na aba “Dados”');
+  /* orçado: lê as fórmulas =IF(...="Escola Operacional", valorOperacional, valorGerencial) da linha 8 */
+  const orc={Gerencial:{},Operacional:{}};let found=0;
+  Object.entries(cells).forEach(([ref,c])=>{
+    if(!c.f||!/Escola Operacional/i.test(c.f))return;
+    const nums=c.f.match(/,\s*(-?[\d.]+)\s*,\s*(-?[\d.]+)\s*\)\s*$/);if(!nums)return;
+    const col=ref.replace(/\d+/g,'');let hdr=null;
+    for(let r=1;r<+ref.replace(/[A-Z]+/g,'');r++){const h=cells[col+r];if(h&&typeof h.v==='string'&&/associa/i.test(h.v))hdr=h.v;}
+    if(!hdr)return;const b=brandOf(hdr);if(!BRANDS.includes(b))return;
+    orc.Operacional[b]=+nums[1];orc.Gerencial[b]=+nums[2];found++;});
+  return {rows,orc:found>=4?orc:null};
+}
 
-/* =========================
-   ENVIO DA INSCRIÇÃO
-   ========================= */
+let D = {"rows": [{"p": "Operacional", "m": "Koni", "mod": null, "niv": null, "pr": null, "c": "Aéreo", "v": 618.68, "cod": "6211 - Associação Koni", "ref": ""}, {"p": "Operacional", "m": "Ensino (sem marca)", "mod": null, "niv": null, "pr": null, "c": "Aéreo", "v": 603.73, "cod": "1131 - Ensino", "ref": ""}, {"p": "Gerencial", "m": "Spoleto", "mod": 1, "niv": "Iniciante", "pr": "RJ", "c": "Aéreo", "v": 2478.18, "cod": "6011 - Associação Spoleto", "ref": "Mód 1_iniciante_RJ"}, {"p": "Gerencial", "m": "China In Box", "mod": 1, "niv": "Iniciante", "pr": "SP", "c": "Aéreo", "v": 2069.4, "cod": "6111 - Associação CIB", "ref": "Mód 1_iniciante_SP"}, {"p": "Operacional", "m": "Ensino (sem marca)", "mod": null, "niv": null, "pr": null, "c": "Hospedagem", "v": 748.0, "cod": "1131 - Ensino", "ref": ""}, {"p": "Gerencial", "m": "Gendai", "mod": 2, "niv": "Iniciante", "pr": "RJ", "c": "Aéreo", "v": 2683.67, "cod": "6311 - Associação Gendai", "ref": "Mód 2_iniciante_RJ"}, {"p": "Gerencial", "m": "Gendai", "mod": 1, "niv": "Avançado", "pr": "SP", "c": "Aéreo", "v": 2619.48, "cod": "6311 - Associação Gendai", "ref": "Mód 1_avançado_SP"}, {"p": "Gerencial", "m": "Gendai", "mod": 1, "niv": "Avançado", "pr": "SP", "c": "Deslocamento", "v": 593.27, "cod": "6311 - Associação Gendai", "ref": "Mód 1_avançado_SP"}, {"p": "Gerencial", "m": "Spoleto", "mod": 1, "niv": "Iniciante", "pr": "SP", "c": "Hospedagem", "v": 798.0, "cod": "6011 - Associação Spoleto", "ref": "Mód 1_iniciante_SP"}, {"p": "Gerencial", "m": "China In Box", "mod": 1, "niv": "Iniciante", "pr": "SP", "c": "Aéreo", "v": 403.15, "cod": "6111 - Associação CIB", "ref": "Mód 1_iniciante_SP"}, {"p": "Operacional", "m": "Spoleto", "mod": null, "niv": null, "pr": null, "c": "Aéreo", "v": 551.08, "cod": "6011 - Associação Spoleto", "ref": ""}, {"p": "Gerencial", "m": "Spoleto", "mod": 1, "niv": "Iniciante", "pr": "SP", "c": "Aéreo", "v": 881.53, "cod": "6011 - Associação Spoleto", "ref": "Mód 1_iniciante_SP"}, {"p": "Gerencial", "m": "Spoleto", "mod": 1, "niv": "Iniciante", "pr": "SP", "c": "Brinde", "v": 919.43, "cod": "6011 - Associação Spoleto", "ref": "Mód 1_iniciante_SP"}, {"p": "Gerencial", "m": "Koni", "mod": 1, "niv": "Iniciante", "pr": "SP", "c": "Brinde", "v": 1590.0, "cod": "6211 - Associação Koni", "ref": "Mód 1_iniciante_SP"}, {"p": "Gerencial", "m": "Gendai", "mod": 1, "niv": "Iniciante", "pr": "SP", "c": "Brinde", "v": 1590.0, "cod": "6311 - Associação Gendai", "ref": "Mód 1_iniciante_SP"}, {"p": "Gerencial", "m": "China In Box", "mod": 1, "niv": "Iniciante", "pr": "SP", "c": "Brinde", "v": 2385.0, "cod": "6111 - Associação CIB", "ref": "Mód 1_iniciante_SP"}, {"p": "Gerencial", "m": "Spoleto", "mod": 1, "niv": "Iniciante", "pr": "SP", "c": "Brinde", "v": 3975.0, "cod": "6011 - Associação Spoleto", "ref": "Mód 1_iniciante_SP"}, {"p": "Gerencial", "m": "Spoleto", "mod": 1, "niv": "Iniciante", "pr": "RJ", "c": "Material de apoio", "v": 36.99, "cod": "6011 - Associação Spoleto", "ref": "Mód 1_iniciante_RJ"}, {"p": "Gerencial", "m": "Spoleto", "mod": 1, "niv": "Iniciante", "pr": "RJ", "c": "Almoço", "v": 1210.0, "cod": "6011 - Associação Spoleto", "ref": "Mód 1_iniciante_RJ"}, {"p": "Gerencial", "m": "Koni", "mod": 1, "niv": "Iniciante", "pr": "SP", "c": "Brinde", "v": 6169.7, "cod": "6211 - Associação Koni", "ref": "Mód 1_iniciante_SP"}, {"p": "Gerencial", "m": "Gendai", "mod": 1, "niv": "Iniciante", "pr": "SP", "c": "Brinde", "v": 6169.7, "cod": "6311 - Associação Gendai", "ref": "Mód 1_iniciante_SP"}, {"p": "Gerencial", "m": "Spoleto", "mod": 1, "niv": "Iniciante", "pr": "SP", "c": "Brinde", "v": 12159.7, "cod": "6011 - Associação Spoleto", "ref": "Mód 1_iniciante_SP"}, {"p": "Gerencial", "m": "China In Box", "mod": 1, "niv": "Iniciante", "pr": "SP", "c": "Brinde", "v": 12159.7, "cod": "6111 - Associação CIB", "ref": "Mód 1_iniciante_SP"}, {"p": "Gerencial", "m": "Spoleto", "mod": 1, "niv": "Iniciante", "pr": "RJ", "c": "Almoço", "v": 1195.9, "cod": "6011 - Associação Spoleto", "ref": "Mód 1_iniciante_RJ"}, {"p": "Operacional", "m": "Koni", "mod": null, "niv": null, "pr": null, "c": "Insumos", "v": 119.3, "cod": "6211 - Associação Koni", "ref": ""}, {"p": "Operacional", "m": "Koni", "mod": null, "niv": null, "pr": null, "c": "Insumos", "v": 152.24, "cod": "6211 - Associação Koni", "ref": ""}, {"p": "Operacional", "m": "Koni", "mod": null, "niv": null, "pr": null, "c": "Insumos", "v": 794.28, "cod": "6211 - Associação Koni", "ref": ""}, {"p": "Operacional", "m": "Koni", "mod": null, "niv": null, "pr": null, "c": "Insumos", "v": 76.38, "cod": "6211 - Associação Koni", "ref": ""}, {"p": "Operacional", "m": "Koni", "mod": null, "niv": null, "pr": null, "c": "Insumos", "v": 237.07, "cod": "6211 - Associação Koni", "ref": ""}, {"p": "Gerencial", "m": "China In Box", "mod": 1, "niv": "Iniciante", "pr": "RJ", "c": "Almoço", "v": 1579.3, "cod": "6111 - Associação CIB", "ref": "Mód 1_iniciante_RJ"}, {"p": "Gerencial", "m": "Spoleto", "mod": 1, "niv": "Iniciante", "pr": "RJ", "c": "Almoço", "v": 1614.2, "cod": "6011 - Associação Spoleto", "ref": "Mód 1_iniciante_RJ"}, {"p": "Gerencial", "m": "Spoleto", "mod": 1, "niv": "Iniciante", "pr": "RJ", "c": "Coffee break", "v": 4745.0, "cod": "6011 - Associação Spoleto", "ref": "Mód 1_iniciante_RJ"}, {"p": "Gerencial", "m": "Spoleto", "mod": 1, "niv": "Iniciante", "pr": "SP", "c": "Coffee break", "v": 1109.63, "cod": "6011 - Associação Spoleto", "ref": "Mód 1_iniciante_SP"}, {"p": "Operacional", "m": "Koni", "mod": null, "niv": null, "pr": null, "c": "Almoço", "v": 1742.02, "cod": "6211 - Associação Koni", "ref": ""}, {"p": "Gerencial", "m": "Koni", "mod": 1, "niv": "Iniciante", "pr": "SP", "c": "Coffee break", "v": 63.87, "cod": "6211 - Associação Koni", "ref": "Mód 1_iniciante_SP"}, {"p": "Gerencial", "m": "Koni", "mod": 1, "niv": "Iniciante", "pr": "SP", "c": "Material de apoio", "v": 448.9, "cod": "6211 - Associação Koni", "ref": "Mód 1_iniciante_SP"}, {"p": "Gerencial", "m": "Koni", "mod": 1, "niv": "Iniciante", "pr": "SP", "c": "Almoço", "v": 1809.36, "cod": "6211 - Associação Koni", "ref": "Mód 1_iniciante_SP"}, {"p": "Operacional", "m": "Gendai", "mod": null, "niv": null, "pr": null, "c": "Deslocamento", "v": 125.97, "cod": "6311 - Associação Gendai", "ref": ""}, {"p": "Operacional", "m": "Gendai", "mod": null, "niv": null, "pr": null, "c": "Deslocamento", "v": 27.99, "cod": "6311 - Associação Gendai", "ref": ""}, {"p": "Operacional", "m": "Gendai", "mod": null, "niv": null, "pr": null, "c": "Deslocamento", "v": 31.98, "cod": "6311 - Associação Gendai", "ref": ""}, {"p": "Operacional", "m": "Gendai", "mod": null, "niv": null, "pr": null, "c": "Deslocamento", "v": 287.07, "cod": "6311 - Associação Gendai", "ref": ""}, {"p": "Operacional", "m": "Gendai", "mod": null, "niv": null, "pr": null, "c": "Deslocamento", "v": 23.95, "cod": "6311 - Associação Gendai", "ref": ""}, {"p": "Operacional", "m": "Gendai", "mod": null, "niv": null, "pr": null, "c": "Deslocamento", "v": 35.98, "cod": "6311 - Associação Gendai", "ref": ""}, {"p": "Operacional", "m": "Koni", "mod": null, "niv": null, "pr": null, "c": "Terceiros", "v": 350.0, "cod": "6211 - Associação Koni", "ref": ""}, {"p": "Operacional", "m": "Gendai", "mod": null, "niv": null, "pr": null, "c": "Deslocamento", "v": 25.97, "cod": "6311 - Associação Gendai", "ref": ""}, {"p": "Operacional", "m": "Gendai", "mod": null, "niv": null, "pr": null, "c": "Deslocamento", "v": 35.99, "cod": "6311 - Associação Gendai", "ref": ""}, {"p": "Operacional", "m": "Gendai", "mod": null, "niv": null, "pr": null, "c": "Deslocamento", "v": 151.98, "cod": "6311 - Associação Gendai", "ref": ""}, {"p": "Gerencial", "m": "Spoleto", "mod": 1, "niv": "Iniciante", "pr": "SP", "c": "Almoço", "v": 2922.4, "cod": "6011 - Associação Spoleto", "ref": "Mód 1_iniciante_SP"}, {"p": "Gerencial", "m": "Spoleto", "mod": 1, "niv": "Iniciante", "pr": "RJ", "c": "Coffee break", "v": 4745.0, "cod": "6011 - Associação Spoleto", "ref": "Mód 1_iniciante_RJ"}, {"p": "Gerencial", "m": "Gendai", "mod": 2, "niv": "Iniciante", "pr": "SP", "c": "Deslocamento", "v": 44.16, "cod": "6311 - Associação Gendai", "ref": "Mód 2_iniciante_SP"}, {"p": "Gerencial", "m": "Gendai", "mod": 2, "niv": "Iniciante", "pr": "SP", "c": "Deslocamento", "v": 48.99, "cod": "6311 - Associação Gendai", "ref": "Mód 2_iniciante_SP"}, {"p": "Operacional", "m": "Koni", "mod": null, "niv": null, "pr": null, "c": "Coffee break", "v": 1613.0, "cod": "6211 - Associação Koni", "ref": ""}, {"p": "Operacional", "m": "Spoleto", "mod": null, "niv": null, "pr": null, "c": "Insumos", "v": 82.08, "cod": "6011 - Associação Spoleto", "ref": ""}, {"p": "Operacional", "m": "Spoleto", "mod": null, "niv": null, "pr": null, "c": "Insumos", "v": 544.11, "cod": "6011 - Associação Spoleto", "ref": ""}, {"p": "Gerencial", "m": "China In Box", "mod": 2, "niv": "Iniciante", "pr": "SP", "c": "Deslocamento", "v": 51.49, "cod": "6111 - Associação CIB", "ref": "Mód 2_iniciante_SP"}, {"p": "Operacional", "m": "Spoleto", "mod": null, "niv": null, "pr": null, "c": "Insumos", "v": 735.88, "cod": "6011 - Associação Spoleto", "ref": ""}, {"p": "Operacional", "m": "Spoleto", "mod": null, "niv": null, "pr": null, "c": "Insumos", "v": 1178.96, "cod": "6011 - Associação Spoleto", "ref": ""}, {"p": "Gerencial", "m": "Spoleto", "mod": 2, "niv": "Iniciante", "pr": "SP", "c": "Coffee break", "v": 3512.0, "cod": "6011 - Associação Spoleto", "ref": "Mód 2_iniciante_SP"}, {"p": "Gerencial", "m": "Koni", "mod": 2, "niv": "Iniciante", "pr": "SP", "c": "Coffee break", "v": 4850.0, "cod": "6211 - Associação Koni", "ref": "Mód 2_iniciante_SP"}, {"p": "Operacional", "m": "Spoleto", "mod": null, "niv": null, "pr": null, "c": "Aéreo", "v": 2951.48, "cod": "6011 - Associação Spoleto", "ref": ""}, {"p": "Gerencial", "m": "Koni", "mod": 2, "niv": "Iniciante", "pr": "RJ", "c": "Coffee break", "v": 4420.0, "cod": "6211 - Associação Koni", "ref": "Mód 2_iniciante_RJ"}, {"p": "Operacional", "m": "Spoleto", "mod": null, "niv": null, "pr": null, "c": "Insumos", "v": 260.88, "cod": "6011 - Associação Spoleto", "ref": ""}, {"p": "Operacional", "m": "Spoleto", "mod": null, "niv": null, "pr": null, "c": "Terceiros", "v": 1050.0, "cod": "6011 - Associação Spoleto", "ref": ""}, {"p": "Gerencial", "m": "Gendai", "mod": 1, "niv": "Avançado", "pr": "RJ", "c": "Almoço", "v": 1261.6, "cod": "6311 - Associação Gendai", "ref": "Mód 1_avançado_RJ"}, {"p": "Operacional", "m": "Spoleto", "mod": null, "niv": null, "pr": null, "c": "Almoço", "v": 2434.7, "cod": "6011 - Associação Spoleto", "ref": ""}, {"p": "Operacional", "m": "Spoleto", "mod": null, "niv": null, "pr": null, "c": "Insumos", "v": 2835.03, "cod": "6011 - Associação Spoleto", "ref": ""}, {"p": "Gerencial", "m": "China In Box", "mod": 1, "niv": "Avançado", "pr": "RJ", "c": "Almoço", "v": 1190.5, "cod": "6111 - Associação CIB", "ref": "Mód 1_avançado_RJ"}, {"p": "Operacional", "m": "Spoleto", "mod": null, "niv": null, "pr": null, "c": "Insumos", "v": 25.87, "cod": "6011 - Associação Spoleto", "ref": ""}, {"p": "Operacional", "m": "Spoleto", "mod": null, "niv": null, "pr": null, "c": "Insumos", "v": 80.91, "cod": "6011 - Associação Spoleto", "ref": ""}, {"p": "Gerencial", "m": "Koni", "mod": 1, "niv": "Avançado", "pr": "RJ", "c": "Almoço", "v": 1268.7, "cod": "6211 - Associação Koni", "ref": "Mód 1_avançado_RJ"}, {"p": "Operacional", "m": "Spoleto", "mod": null, "niv": null, "pr": null, "c": "Almoço", "v": 2425.8, "cod": "6011 - Associação Spoleto", "ref": ""}, {"p": "Gerencial", "m": "Spoleto", "mod": 1, "niv": "Avançado", "pr": "RJ", "c": "Almoço", "v": 1313.6, "cod": "6011 - Associação Spoleto", "ref": "Mód 1_avançado_RJ"}, {"p": "Gerencial", "m": "Spoleto", "mod": 2, "niv": "Iniciante", "pr": "SP", "c": "Coffee break", "v": 3349.5, "cod": "6011 - Associação Spoleto", "ref": "Mód 2_iniciante_SP"}, {"p": "Operacional", "m": "Spoleto", "mod": null, "niv": null, "pr": null, "c": "Coffee break", "v": 5581.5, "cod": "6011 - Associação Spoleto", "ref": ""}, {"p": "Operacional", "m": "Spoleto", "mod": null, "niv": null, "pr": null, "c": "Coffee break", "v": 3596.0, "cod": "6011 - Associação Spoleto", "ref": ""}, {"p": "Gerencial", "m": "Gendai", "mod": 1, "niv": "Avançado", "pr": "RJ", "c": "Coffee break", "v": 3679.0, "cod": "6311 - Associação Gendai", "ref": "Mód 1_avançado_RJ"}, {"p": "Operacional", "m": "Spoleto", "mod": null, "niv": null, "pr": null, "c": "Jantar", "v": 156.3, "cod": "6011 - Associação Spoleto", "ref": ""}, {"p": "Operacional", "m": "Spoleto", "mod": null, "niv": null, "pr": null, "c": "Deslocamento", "v": 321.66, "cod": "6011 - Associação Spoleto", "ref": ""}, {"p": "Operacional", "m": "Spoleto", "mod": null, "niv": null, "pr": null, "c": "Insumos", "v": 545.88, "cod": "6011 - Associação Spoleto", "ref": ""}, {"p": "Operacional", "m": "Spoleto", "mod": null, "niv": null, "pr": null, "c": "Deslocamento", "v": 34.99, "cod": "6011 - Associação Spoleto", "ref": ""}, {"p": "Operacional", "m": "Spoleto", "mod": null, "niv": null, "pr": null, "c": "Coffee break", "v": 1630.0, "cod": "6011 - Associação Spoleto", "ref": ""}, {"p": "Operacional", "m": "Gendai", "mod": null, "niv": null, "pr": null, "c": "Insumos", "v": 290.08, "cod": "6311 - Associação Gendai", "ref": ""}, {"p": "Operacional", "m": "Gendai", "mod": null, "niv": null, "pr": null, "c": "Insumos", "v": 1367.53, "cod": "6311 - Associação Gendai", "ref": ""}, {"p": "Gerencial", "m": "Spoleto", "mod": null, "niv": null, "pr": null, "c": "Coffee break", "v": 1382.4, "cod": "6011 - Associação Spoleto", "ref": "PÃO DE QUEIJO"}, {"p": "Operacional", "m": "Gendai", "mod": null, "niv": null, "pr": null, "c": "Insumos", "v": 1694.12, "cod": "6311 - Associação Gendai", "ref": ""}, {"p": "Gerencial", "m": "Spoleto", "mod": 2, "niv": "Avançado", "pr": "SP", "c": "Aéreo", "v": 1857.6, "cod": "6011 - Associação Spoleto", "ref": "Mód 2_avançado_SP"}, {"p": "Gerencial", "m": "Spoleto", "mod": 3, "niv": "Iniciante", "pr": "RJ", "c": "Aéreo", "v": 1267.07, "cod": "6011 - Associação Spoleto", "ref": "Mód 3_iniciante_RJ"}, {"p": "Gerencial", "m": "China In Box", "mod": 3, "niv": "Iniciante", "pr": "SP", "c": "Aéreo", "v": 2010.6, "cod": "6111 - Associação CIB", "ref": "Mód 3_iniciante_SP"}, {"p": "Operacional", "m": "Gendai", "mod": null, "niv": null, "pr": null, "c": "Insumos", "v": 362.92, "cod": "6311 - Associação Gendai", "ref": ""}, {"p": "Operacional", "m": "Gendai", "mod": null, "niv": null, "pr": null, "c": "Terceiros", "v": 390.0, "cod": "6311 - Associação Gendai", "ref": ""}, {"p": "Operacional", "m": "Gendai", "mod": null, "niv": null, "pr": null, "c": "Aéreo", "v": 665.51, "cod": "6311 - Associação Gendai", "ref": ""}, {"p": "Gerencial", "m": "Spoleto", "mod": 2, "niv": "Avançado", "pr": "SP", "c": "Jantar", "v": 108.88, "cod": "6011 - Associação Spoleto", "ref": "Mód 2_avançado_SP"}, {"p": "Operacional", "m": "China In Box", "mod": null, "niv": null, "pr": null, "c": "Aéreo", "v": 714.84, "cod": "6111 - Associação CIB", "ref": ""}, {"p": "Operacional", "m": "Gendai", "mod": null, "niv": null, "pr": null, "c": "Jantar", "v": 110.0, "cod": "6311 - Associação Gendai", "ref": ""}, {"p": "Operacional", "m": "Gendai", "mod": null, "niv": null, "pr": null, "c": "Deslocamento", "v": 300.09, "cod": "6311 - Associação Gendai", "ref": ""}, {"p": "Gerencial", "m": "Spoleto", "mod": 2, "niv": "Avançado", "pr": "SP", "c": "Coffee break", "v": 5105.3, "cod": "6011 - Associação Spoleto", "ref": "Mód 2_avançado_SP"}, {"p": "Gerencial", "m": "Spoleto", "mod": 3, "niv": "Avançado", "pr": "RJ", "c": "Terceiros", "v": 703.5, "cod": "6011 - Associação Spoleto", "ref": "Mód 3_avançado_RJ"}, {"p": "Gerencial", "m": "Koni", "mod": 3, "niv": "Avançado", "pr": "RJ", "c": "Brinde", "v": 3350.0, "cod": "6211 - Associação Koni", "ref": "Mód 3_avançado_RJ"}, {"p": "Gerencial", "m": "Gendai", "mod": 3, "niv": "Avançado", "pr": "RJ", "c": "Brinde", "v": 3350.0, "cod": "6311 - Associação Gendai", "ref": "Mód 3_avançado_RJ"}, {"p": "Gerencial", "m": "Spoleto", "mod": 3, "niv": "Avançado", "pr": "RJ", "c": "Brinde", "v": 16750.0, "cod": "6011 - Associação Spoleto", "ref": "Mód 3_avançado_RJ"}, {"p": "Operacional", "m": "Gendai", "mod": null, "niv": null, "pr": null, "c": "Coffee break", "v": 248.1, "cod": "6311 - Associação Gendai", "ref": ""}, {"p": "Operacional", "m": "Gendai", "mod": null, "niv": null, "pr": null, "c": "Insumos", "v": 477.13, "cod": "6311 - Associação Gendai", "ref": ""}, {"p": "Operacional", "m": "Gendai", "mod": null, "niv": null, "pr": null, "c": "Almoço", "v": 1506.0, "cod": "6311 - Associação Gendai", "ref": ""}, {"p": "Operacional", "m": "China In Box", "mod": null, "niv": null, "pr": null, "c": "Coffee break", "v": 1300.0, "cod": "6111 - Associação CIB", "ref": ""}, {"p": "Gerencial", "m": "Spoleto", "mod": 3, "niv": "Iniciante", "pr": "SP", "c": "Coffee break", "v": 3000.0, "cod": "6011 - Associação Spoleto", "ref": "Mód 3_Iniciante_SP"}, {"p": "Gerencial", "m": "Spoleto", "mod": 3, "niv": "Iniciante", "pr": "RJ", "c": "Coffee break", "v": 3476.5, "cod": "6011 - Associação Spoleto", "ref": "Mód 3_Iniciante_RJ"}, {"p": "Gerencial", "m": "Gendai", "mod": 1, "niv": "Iniciante", "pr": "SP", "c": "Almoço", "v": 1218.0, "cod": "6311 - Associação Gendai", "ref": "Mód 1_iniciante_SP"}, {"p": "Gerencial", "m": "Gendai", "mod": 2, "niv": "Iniciante", "pr": "SP", "c": "Almoço", "v": 1726.5, "cod": "6311 - Associação Gendai", "ref": "Mód 2_iniciante_SP"}, {"p": "Gerencial", "m": "Spoleto", "mod": 2, "niv": "Iniciante", "pr": "SP", "c": "Coffee break", "v": 581.94, "cod": "6011 - Associação Spoleto", "ref": "Mód 2_iniciante_SP"}, {"p": "Gerencial", "m": "Spoleto", "mod": 2, "niv": "Iniciante", "pr": "SP", "c": "Almoço", "v": 1741.9, "cod": "6011 - Associação Spoleto", "ref": "Mód 2_iniciante_SP"}, {"p": "Gerencial", "m": "China In Box", "mod": 2, "niv": "Iniciante", "pr": "SP", "c": "Almoço", "v": 1160.0, "cod": "6111 - Associação CIB", "ref": "Mód 2_iniciante_SP"}, {"p": "Gerencial", "m": "China In Box", "mod": 2, "niv": "Iniciante", "pr": "SP", "c": "Almoço", "v": 1128.23, "cod": "6111 - Associação CIB", "ref": "Mód 2_iniciante_SP"}, {"p": "Gerencial", "m": "Spoleto", "mod": 1, "niv": "Avançado", "pr": "SP", "c": "Almoço", "v": 1920.0, "cod": "6011 - Associação Spoleto", "ref": "Mód 1_avançado_SP"}, {"p": "Gerencial", "m": "Spoleto", "mod": 1, "niv": "Avançado", "pr": "SP", "c": "Almoço", "v": 1914.0, "cod": "6011 - Associação Spoleto", "ref": "Mód 1_avançado_SP"}, {"p": "Gerencial", "m": "Spoleto", "mod": 1, "niv": "Avançado", "pr": "SP", "c": "Coffee break", "v": 141.36, "cod": "6011 - Associação Spoleto", "ref": "Mód 1_avançado_SP"}, {"p": "Gerencial", "m": "Gendai", "mod": 1, "niv": "Avançado", "pr": "SP", "c": "Coffee break", "v": 68.47, "cod": "6311 - Associação Gendai", "ref": "Mód 1_avançado_SP"}, {"p": "Gerencial", "m": "China In Box", "mod": 1, "niv": "Avançado", "pr": "SP", "c": "Coffee break", "v": 899.7, "cod": "6111 - Associação CIB", "ref": "Mód 1_avançado_SP"}, {"p": "Gerencial", "m": "China In Box", "mod": 1, "niv": "Avançado", "pr": "SP", "c": "Almoço", "v": 1334.0, "cod": "6111 - Associação CIB", "ref": "Mód 1_avançado_SP"}, {"p": "Gerencial", "m": "China In Box", "mod": 1, "niv": "Iniciante", "pr": "SP", "c": "Coffee break", "v": 418.85, "cod": "6111 - Associação CIB", "ref": "Mód 1_iniciante_SP"}, {"p": "Gerencial", "m": "Spoleto", "mod": 1, "niv": "Iniciante", "pr": "SP", "c": "Almoço", "v": 3364.0, "cod": "6011 - Associação Spoleto", "ref": "Mód 1_iniciante_SP"}, {"p": "Gerencial", "m": "Spoleto", "mod": 1, "niv": "Iniciante", "pr": "SP", "c": "Almoço", "v": 3422.0, "cod": "6011 - Associação Spoleto", "ref": "Mód 1_iniciante_SP"}, {"p": "Gerencial", "m": "Spoleto", "mod": 1, "niv": "Iniciante", "pr": "SP", "c": "Coffee break", "v": 89.35, "cod": "6011 - Associação Spoleto", "ref": "Mód 1_iniciante_SP"}, {"p": "Gerencial", "m": "Spoleto", "mod": 1, "niv": "Avançado", "pr": "SP", "c": "Almoço", "v": 2784.0, "cod": "6011 - Associação Spoleto", "ref": "Mód 1_avançado_SP"}, {"p": "Gerencial", "m": "Gendai", "mod": 1, "niv": "Avançado", "pr": "SP", "c": "Material de apoio", "v": 269.9, "cod": "6311 - Associação Gendai", "ref": "Mód 1_avançado_SP"}, {"p": "Gerencial", "m": "Gendai", "mod": 1, "niv": "Avançado", "pr": "SP", "c": "Almoço", "v": 2610.0, "cod": "6311 - Associação Gendai", "ref": "Mód 1_avançado_SP"}, {"p": "Operacional", "m": "Spoleto", "mod": null, "niv": null, "pr": null, "c": "Almoço", "v": 1914.0, "cod": "6011 - Associação Spoleto", "ref": ""}, {"p": "Operacional", "m": "Spoleto", "mod": null, "niv": null, "pr": null, "c": "Coffee break", "v": 44.29, "cod": "6011 - Associação Spoleto", "ref": ""}, {"p": "Gerencial", "m": "Spoleto", "mod": 2, "niv": "Iniciante", "pr": "SP", "c": "Almoço", "v": 3364.0, "cod": "6011 - Associação Spoleto", "ref": "Mód 2_iniciante_SP"}, {"p": "Gerencial", "m": "Gendai", "mod": 2, "niv": "Iniciante", "pr": "SP", "c": "Almoço", "v": 3614.9, "cod": "6311 - Associação Gendai", "ref": "Mód 2_iniciante_SP"}, {"p": "Gerencial", "m": "China In Box", "mod": 2, "niv": "Avançado", "pr": "SP", "c": "Coffee break", "v": 141.47, "cod": "6111 - Associação CIB", "ref": "Mód 2_avançado_SP"}, {"p": "Gerencial", "m": "China In Box", "mod": 2, "niv": "Avançado", "pr": "SP", "c": "Almoço", "v": 1257.4, "cod": "6111 - Associação CIB", "ref": "Mód 2_avançado_SP"}, {"p": "Gerencial", "m": "China In Box", "mod": 2, "niv": "Avançado", "pr": "SP", "c": "Coffee break", "v": 336.23, "cod": "6111 - Associação CIB", "ref": "Mód 2_avançado_SP"}, {"p": "Gerencial", "m": "China In Box", "mod": 2, "niv": "Avançado", "pr": "SP", "c": "Almoço", "v": 1419.97, "cod": "6111 - Associação CIB", "ref": "Mód 2_avançado_SP"}, {"p": "Gerencial", "m": "Spoleto", "mod": 3, "niv": "Iniciante", "pr": "SP", "c": "Almoço", "v": 2146.0, "cod": "6011 - Associação Spoleto", "ref": "Mód 3_iniciante_SP"}, {"p": "Gerencial", "m": "Spoleto", "mod": 3, "niv": "Iniciante", "pr": "SP", "c": "Almoço", "v": 1798.0, "cod": "6011 - Associação Spoleto", "ref": "Mód 3_iniciante_SP"}, {"p": "Gerencial", "m": "Spoleto", "mod": 3, "niv": "Iniciante", "pr": "SP", "c": "Almoço", "v": 1566.0, "cod": "6011 - Associação Spoleto", "ref": "Mód 3_iniciante_SP"}, {"p": "Gerencial", "m": "Spoleto", "mod": 3, "niv": "Iniciante", "pr": "SP", "c": "Almoço", "v": 1218.0, "cod": "6011 - Associação Spoleto", "ref": "Mód 3_iniciante_SP"}, {"p": "Operacional", "m": "China In Box", "mod": null, "niv": null, "pr": null, "c": "Coffee break", "v": 63.8, "cod": "6111 - Associação CIB", "ref": ""}, {"p": "Operacional", "m": "China In Box", "mod": null, "niv": null, "pr": null, "c": "Almoço", "v": 1253.95, "cod": "6111 - Associação CIB", "ref": ""}, {"p": "Operacional", "m": "China In Box", "mod": null, "niv": null, "pr": null, "c": "Almoço", "v": 1110.39, "cod": "6111 - Associação CIB", "ref": ""}, {"p": "Gerencial", "m": "Gendai", "mod": 3, "niv": "Iniciante", "pr": "RJ", "c": "Almoço", "v": 1110.39, "cod": "6311 - Associação Gendai", "ref": "Mód 3_Iniciante_RJ"}, {"p": "Gerencial", "m": "China In Box", "mod": 3, "niv": "Iniciante", "pr": "RJ", "c": "Almoço", "v": 1340.5, "cod": "6111 - Associação CIB", "ref": "Mód 3_Iniciante_RJ"}, {"p": "Gerencial", "m": "Spoleto", "mod": 3, "niv": "Iniciante", "pr": "RJ", "c": "Almoço", "v": 1253.95, "cod": "6011 - Associação Spoleto", "ref": "Mód 3_Iniciante_RJ"}, {"p": "Gerencial", "m": "Spoleto", "mod": 3, "niv": "Iniciante", "pr": "RJ", "c": "Almoço", "v": 1669.5, "cod": "6011 - Associação Spoleto", "ref": "Mód 3_Iniciante_RJ"}, {"p": "Operacional", "m": "China In Box", "mod": null, "niv": null, "pr": null, "c": "Insumos", "v": 415.86, "cod": "6111 - Associação CIB", "ref": ""}, {"p": "Operacional", "m": "China In Box", "mod": null, "niv": null, "pr": null, "c": "Material de apoio", "v": 26.0, "cod": "6111 - Associação CIB", "ref": ""}, {"p": "Operacional", "m": "China In Box", "mod": null, "niv": null, "pr": null, "c": "Insumos", "v": 117.33, "cod": "6111 - Associação CIB", "ref": ""}, {"p": "Operacional", "m": "China In Box", "mod": null, "niv": null, "pr": null, "c": "Insumos", "v": 236.5, "cod": "6111 - Associação CIB", "ref": ""}, {"p": "Operacional", "m": "China In Box", "mod": null, "niv": null, "pr": null, "c": "Jantar", "v": 164.03, "cod": "6111 - Associação CIB", "ref": ""}, {"p": "Gerencial", "m": "Spoleto", "mod": 2, "niv": "Avançado", "pr": "SP", "c": "Coffee break", "v": 3554.0, "cod": "6011 - Associação Spoleto", "ref": "Mód 2_avançado_SP"}, {"p": "Operacional", "m": "China In Box", "mod": null, "niv": null, "pr": null, "c": "Insumos", "v": 202.34, "cod": "6111 - Associação CIB", "ref": ""}, {"p": "Gerencial", "m": "Spoleto", "mod": 3, "niv": "Iniciante", "pr": "SP", "c": "Coffee break", "v": 224.5, "cod": "6011 - Associação Spoleto", "ref": "Mód 3_iniciante_SP"}, {"p": "Operacional", "m": "China In Box", "mod": null, "niv": null, "pr": null, "c": "Almoço", "v": 1315.39, "cod": "6111 - Associação CIB", "ref": ""}, {"p": "Operacional", "m": "China In Box", "mod": null, "niv": null, "pr": null, "c": "Almoço", "v": 1434.01, "cod": "6111 - Associação CIB", "ref": ""}, {"p": "Operacional", "m": "China In Box", "mod": null, "niv": null, "pr": null, "c": "Insumos", "v": 966.49, "cod": "6111 - Associação CIB", "ref": ""}, {"p": "Operacional", "m": "China In Box", "mod": null, "niv": null, "pr": null, "c": "Insumos", "v": 45.73, "cod": "6111 - Associação CIB", "ref": ""}, {"p": "Operacional", "m": "China In Box", "mod": null, "niv": null, "pr": null, "c": "Insumos", "v": 106.03, "cod": "6111 - Associação CIB", "ref": ""}, {"p": "Gerencial", "m": "Spoleto", "mod": 2, "niv": "Avançado", "pr": "SP", "c": "Almoço", "v": 1682.0, "cod": "6011 - Associação Spoleto", "ref": "Mód 2_avançado_SP"}, {"p": "Gerencial", "m": "Spoleto", "mod": 2, "niv": "Avançado", "pr": "SP", "c": "Almoço", "v": 1624.0, "cod": "6011 - Associação Spoleto", "ref": "Mód 2_avançado_SP"}, {"p": "Gerencial", "m": "Spoleto", "mod": 2, "niv": "Avançado", "pr": "SP", "c": "Almoço", "v": 1218.0, "cod": "6011 - Associação Spoleto", "ref": "Mód 2_avançado_SP"}, {"p": "Gerencial", "m": "Spoleto", "mod": 2, "niv": "Avançado", "pr": "SP", "c": "Almoço", "v": 1624.0, "cod": "6011 - Associação Spoleto", "ref": "Mód 2_avançado_SP"}, {"p": "Gerencial", "m": "Koni", "mod": 2, "niv": "Avançado", "pr": "SP", "c": "Coffee break", "v": 1220.0, "cod": "6211 - Associação Koni", "ref": "Mód 2_avançado_SP"}, {"p": "Gerencial", "m": "Gendai", "mod": 2, "niv": "Avançado", "pr": "SP", "c": "Coffee break", "v": 1220.0, "cod": "6311 - Associação Gendai", "ref": "Mód 2_avançado_SP"}, {"p": "Operacional", "m": "China In Box", "mod": null, "niv": null, "pr": null, "c": "Insumos", "v": 71.64, "cod": "6111 - Associação CIB", "ref": ""}, {"p": "Operacional", "m": "China In Box", "mod": null, "niv": null, "pr": null, "c": "Insumos", "v": 259.12, "cod": "6111 - Associação CIB", "ref": ""}, {"p": "Operacional", "m": "China In Box", "mod": null, "niv": null, "pr": null, "c": "Insumos", "v": 248.51, "cod": "6111 - Associação CIB", "ref": ""}, {"p": "Gerencial", "m": "Koni", "mod": 2, "niv": "Avançado", "pr": "RJ", "c": "Almoço", "v": 1323.3, "cod": "6211 - Associação Koni", "ref": "Mód 2_avançado_RJ"}, {"p": "Gerencial", "m": "Gendai", "mod": 2, "niv": "Avançado", "pr": "RJ", "c": "Almoço", "v": 1247.8, "cod": "6311 - Associação Gendai", "ref": "Mód 2_avançado_RJ"}, {"p": "Gerencial", "m": "Spoleto", "mod": 3, "niv": "Iniciante", "pr": "SP", "c": "Almoço", "v": 1434.01, "cod": "6011 - Associação Spoleto", "ref": "Mód 3_iniciante_SP"}, {"p": "Gerencial", "m": "Spoleto", "mod": 3, "niv": "Iniciante", "pr": "SP", "c": "Almoço", "v": 1315.39, "cod": "6011 - Associação Spoleto", "ref": "Mód 3_iniciante_SP"}, {"p": "Gerencial", "m": "Gendai", "mod": 3, "niv": "Iniciante", "pr": "SP", "c": "Almoço", "v": 2501.44, "cod": "6311 - Associação Gendai", "ref": "Mód 3_iniciante_SP"}, {"p": "Gerencial", "m": "China In Box", "mod": 2, "niv": "Avançado", "pr": "RJ", "c": "Almoço", "v": 1339.0, "cod": "6111 - Associação CIB", "ref": "Mód 2_avançado_RJ"}, {"p": "Gerencial", "m": "Spoleto", "mod": 2, "niv": "Avançado", "pr": "RJ", "c": "Almoço", "v": 1469.8, "cod": "6011 - Associação Spoleto", "ref": "Mód 2_avançado_RJ"}, {"p": "Gerencial", "m": "Spoleto", "mod": 3, "niv": "Iniciante", "pr": "SP", "c": "Insumos", "v": 1286.4, "cod": "6011 - Associação Spoleto", "ref": "Mód 3_iniciante_SP"}, {"p": "Operacional", "m": "Gendai", "mod": null, "niv": null, "pr": null, "c": "Aéreo", "v": 422.9, "cod": "6311 - Associação Gendai", "ref": ""}, {"p": "Operacional", "m": "Gendai", "mod": null, "niv": null, "pr": null, "c": "Hospedagem", "v": 855.6, "cod": "6311 - Associação Gendai", "ref": ""}, {"p": "Operacional", "m": "Gendai", "mod": null, "niv": null, "pr": null, "c": "Deslocamento", "v": 111.97, "cod": "6311 - Associação Gendai", "ref": ""}, {"p": "Operacional", "m": "Gendai", "mod": null, "niv": null, "pr": null, "c": "Deslocamento", "v": 173.98, "cod": "6311 - Associação Gendai", "ref": ""}, {"p": "Operacional", "m": "China In Box", "mod": null, "niv": null, "pr": null, "c": "Hospedagem", "v": 855.6, "cod": "6111 - Associação CIB", "ref": ""}, {"p": "Operacional", "m": "China In Box", "mod": null, "niv": null, "pr": null, "c": "Aéreo", "v": 1324.9, "cod": "6111 - Associação CIB", "ref": ""}, {"p": "Operacional", "m": "China In Box", "mod": null, "niv": null, "pr": null, "c": "Deslocamento", "v": 122.98, "cod": "6111 - Associação CIB", "ref": ""}, {"p": "Operacional", "m": "China In Box", "mod": null, "niv": null, "pr": null, "c": "Deslocamento", "v": 49.0, "cod": "6111 - Associação CIB", "ref": ""}, {"p": "Operacional", "m": "China In Box", "mod": null, "niv": null, "pr": null, "c": "Deslocamento", "v": 29.98, "cod": "6111 - Associação CIB", "ref": ""}, {"p": "Operacional", "m": "China In Box", "mod": null, "niv": null, "pr": null, "c": "Deslocamento", "v": 19.97, "cod": "6111 - Associação CIB", "ref": ""}, {"p": "Operacional", "m": "China In Box", "mod": null, "niv": null, "pr": null, "c": "Deslocamento", "v": 19.98, "cod": "6111 - Associação CIB", "ref": ""}, {"p": "Operacional", "m": "China In Box", "mod": null, "niv": null, "pr": null, "c": "Deslocamento", "v": 32.97, "cod": "6111 - Associação CIB", "ref": ""}, {"p": "Operacional", "m": "China In Box", "mod": null, "niv": null, "pr": null, "c": "Deslocamento", "v": 21.99, "cod": "6111 - Associação CIB", "ref": ""}, {"p": "Operacional", "m": "China In Box", "mod": null, "niv": null, "pr": null, "c": "Deslocamento", "v": 18.98, "cod": "6111 - Associação CIB", "ref": ""}, {"p": "Operacional", "m": "China In Box", "mod": null, "niv": null, "pr": null, "c": "Deslocamento", "v": 145.97, "cod": "6111 - Associação CIB", "ref": ""}, {"p": "Operacional", "m": "Koni", "mod": null, "niv": null, "pr": null, "c": "Hospedagem", "v": 855.6, "cod": "6211 - Associação Koni", "ref": ""}, {"p": "Operacional", "m": "Koni", "mod": null, "niv": null, "pr": null, "c": "Aéreo", "v": 980.79, "cod": "6211 - Associação Koni", "ref": ""}, {"p": "Operacional", "m": "China In Box", "mod": null, "niv": null, "pr": null, "c": "Deslocamento", "v": 18.38, "cod": "6111 - Associação CIB", "ref": ""}, {"p": "Operacional", "m": "China In Box", "mod": null, "niv": null, "pr": null, "c": "Deslocamento", "v": 21.95, "cod": "6111 - Associação CIB", "ref": ""}, {"p": "Operacional", "m": "Gendai", "mod": null, "niv": null, "pr": null, "c": "Deslocamento", "v": 19.94, "cod": "6311 - Associação Gendai", "ref": ""}, {"p": "Operacional", "m": "Gendai", "mod": null, "niv": null, "pr": null, "c": "Deslocamento", "v": 22.98, "cod": "6311 - Associação Gendai", "ref": ""}, {"p": "Operacional", "m": "Gendai", "mod": null, "niv": null, "pr": null, "c": "Deslocamento", "v": 30.99, "cod": "6311 - Associação Gendai", "ref": ""}, {"p": "Gerencial", "m": "Spoleto", "mod": 3, "niv": "Avançado", "pr": "RJ", "c": "Deslocamento", "v": 24.98, "cod": "6011 - Associação Spoleto", "ref": "Mód 3_avançado_RJ"}, {"p": "Gerencial", "m": "Spoleto", "mod": 1, "niv": "Iniciante", "pr": "SP", "c": "Hospedagem", "v": 798.0, "cod": "6011 - Associação Spoleto", "ref": "Mód 1_iniciante_SP"}, {"p": "Gerencial", "m": "Spoleto", "mod": 1, "niv": "Iniciante", "pr": "RJ", "c": "Hospedagem", "v": 2380.0, "cod": "6011 - Associação Spoleto", "ref": "Mód 1_iniciante_RJ"}, {"p": "Gerencial", "m": "Spoleto", "mod": 2, "niv": "Iniciante", "pr": "RJ", "c": "Hospedagem", "v": 1020.0, "cod": "6011 - Associação Spoleto", "ref": "Mód 2_iniciante_RJ"}, {"p": "Gerencial", "m": "Spoleto", "mod": 1, "niv": "Iniciante", "pr": "RJ", "c": "Hospedagem", "v": 1700.0, "cod": "6011 - Associação Spoleto", "ref": "Mód 1_iniciante_RJ"}, {"p": "Operacional", "m": "Koni", "mod": "1º Semestre", "niv": null, "pr": null, "c": "Hospedagem", "v": 340.0, "cod": "6211 - Associação Koni", "ref": "1º Semestre"}, {"p": "Operacional", "m": "Koni", "mod": "1º Semestre", "niv": null, "pr": null, "c": "Hospedagem", "v": 1020.0, "cod": "6211 - Associação Koni", "ref": "1º Semestre"}, {"p": "Gerencial", "m": "Spoleto", "mod": 2, "niv": "Iniciante", "pr": "RJ", "c": "Hospedagem", "v": 4080.0, "cod": "6011 - Associação Spoleto", "ref": "Mód 2_iniciante_RJ"}, {"p": "Gerencial", "m": "Spoleto", "mod": 2, "niv": "Iniciante", "pr": "RJ", "c": "Hospedagem", "v": 340.0, "cod": "6011 - Associação Spoleto", "ref": "Mód 2_iniciante_RJ"}, {"p": "Gerencial", "m": "Koni", "mod": 2, "niv": "Iniciante", "pr": "RJ", "c": "Hospedagem", "v": 680.0, "cod": "6211 - Associação Koni", "ref": "Mód 2_iniciante_RJ"}, {"p": "Gerencial", "m": "Spoleto", "mod": 1, "niv": "Avançado", "pr": "RJ", "c": "Hospedagem", "v": 1020.0, "cod": "6011 - Associação Spoleto", "ref": "Mód 1_avançado_RJ"}, {"p": "Operacional", "m": "Spoleto", "mod": "1º Semestre", "niv": null, "pr": null, "c": "Hospedagem", "v": 1431.75, "cod": "6011 - Associação Spoleto", "ref": "1º Semestre"}, {"p": "Gerencial", "m": "Spoleto", "mod": 2, "niv": "Iniciante", "pr": "RJ", "c": "Hospedagem", "v": 340.0, "cod": "6011 - Associação Spoleto", "ref": "Mód 2_iniciante_RJ"}, {"p": "Gerencial", "m": "China In Box", "mod": 2, "niv": "Iniciante", "pr": "RJ", "c": "Hospedagem", "v": 2040.0, "cod": "6111 - Associação CIB", "ref": "Mód 2_iniciante_RJ"}, {"p": "Gerencial", "m": "Koni", "mod": 2, "niv": "Iniciante", "pr": "RJ", "c": "Hospedagem", "v": 340.0, "cod": "6211 - Associação Koni", "ref": "Mód 2_iniciante_RJ"}, {"p": "Operacional", "m": "China In Box", "mod": "2º Semestre", "niv": null, "pr": null, "c": "Hospedagem", "v": 680.0, "cod": "6111 - Associação CIB", "ref": "2º Semestre"}, {"p": "Gerencial", "m": "Spoleto", "mod": 1, "niv": "Avançado", "pr": "RJ", "c": "Hospedagem", "v": 2380.0, "cod": "6011 - Associação Spoleto", "ref": "Mód 1_avançado_RJ"}, {"p": "Gerencial", "m": "Spoleto", "mod": 1, "niv": "Avançado", "pr": "RJ", "c": "Hospedagem", "v": 1020.0, "cod": "6011 - Associação Spoleto", "ref": "Mód 1_avançado_RJ"}, {"p": "Operacional", "m": "Spoleto", "mod": "1º Semestre", "niv": null, "pr": null, "c": "Hospedagem", "v": 1700.0, "cod": "6011 - Associação Spoleto", "ref": "1º Semestre"}, {"p": "Gerencial", "m": "Spoleto", "mod": 1, "niv": "Avançado", "pr": "RJ", "c": "Hospedagem", "v": 2380.0, "cod": "6011 - Associação Spoleto", "ref": "Mód 1_avançado_RJ"}, {"p": "Gerencial", "m": "Koni", "mod": 1, "niv": "Avançado", "pr": "RJ", "c": "Hospedagem", "v": 340.0, "cod": "6211 - Associação Koni", "ref": "Mód 1_avançado_RJ"}, {"p": "Gerencial", "m": "Koni", "mod": 1, "niv": "Avançado", "pr": "RJ", "c": "Hospedagem", "v": 340.0, "cod": "6211 - Associação Koni", "ref": "Mód 1_avançado_RJ"}, {"p": "Operacional", "m": "Gendai", "mod": "1º Semestre", "niv": null, "pr": null, "c": "Hospedagem", "v": 2040.0, "cod": "6311 - Associação Gendai", "ref": "1º Semestre"}, {"p": "Gerencial", "m": "Gendai", "mod": 3, "niv": "Iniciante", "pr": "RJ", "c": "Hospedagem", "v": 340.0, "cod": "6311 - Associação Gendai", "ref": "Mód 3_iniciante_RJ"}, {"p": "Gerencial", "m": "Spoleto", "mod": 3, "niv": "Iniciante", "pr": "RJ", "c": "Hospedagem", "v": 2040.0, "cod": "6011 - Associação Spoleto", "ref": "Mód 3_iniciante_RJ"}, {"p": "Gerencial", "m": "Koni", "mod": 3, "niv": "Iniciante", "pr": "RJ", "c": "Hospedagem", "v": 340.0, "cod": "6211 - Associação Koni", "ref": "Mód 3_iniciante_RJ"}, {"p": "Operacional", "m": "China In Box", "mod": "2º Semestre", "niv": null, "pr": null, "c": "Hospedagem", "v": 1360.0, "cod": "6111 - Associação CIB", "ref": "2º Semestre"}, {"p": "Operacional", "m": "China In Box", "mod": "2º Semestre", "niv": null, "pr": null, "c": "Hospedagem", "v": 1020.0, "cod": "6111 - Associação CIB", "ref": "2º Semestre"}, {"p": "Gerencial", "m": "Spoleto", "mod": 3, "niv": "Iniciante", "pr": "RJ", "c": "Hospedagem", "v": 680.0, "cod": "6011 - Associação Spoleto", "ref": "Mód 3_iniciante_RJ"}, {"p": "Gerencial", "m": "Spoleto", "mod": 3, "niv": "Iniciante", "pr": "RJ", "c": "Hospedagem", "v": 1700.0, "cod": "6011 - Associação Spoleto", "ref": "Mód 3_iniciante_RJ"}, {"p": "Gerencial", "m": "Spoleto", "mod": 2, "niv": "Avançado", "pr": "RJ", "c": "Hospedagem", "v": 2040.0, "cod": "6011 - Associação Spoleto", "ref": "Mód 2_avançado_RJ"}, {"p": "Gerencial", "m": "China In Box", "mod": 2, "niv": "Avançado", "pr": "RJ", "c": "Hospedagem", "v": 1020.0, "cod": "6111 - Associação CIB", "ref": "Mód 2_avançado_RJ"}, {"p": "Gerencial", "m": "Spoleto", "mod": 2, "niv": "Avançado", "pr": "RJ", "c": "Hospedagem", "v": 680.0, "cod": "6011 - Associação Spoleto", "ref": "Mód 2_avançado_RJ"}, {"p": "Gerencial", "m": "Spoleto", "mod": 2, "niv": "Avançado", "pr": "RJ", "c": "Hospedagem", "v": 1020.0, "cod": "6011 - Associação Spoleto", "ref": "Mód 2_avançado_RJ"}, {"p": "Gerencial", "m": "China In Box", "mod": 2, "niv": "Avançado", "pr": "RJ", "c": "Hospedagem", "v": 1020.0, "cod": "6111 - Associação CIB", "ref": "Mód 2_avançado_RJ"}, {"p": "Gerencial", "m": "China In Box", "mod": 3, "niv": "Iniciante", "pr": "SP", "c": "Hospedagem", "v": 798.0, "cod": "6111 - Associação CIB", "ref": "Mód 3_Iniciante_SP"}, {"p": "Gerencial", "m": "China In Box", "mod": 3, "niv": "Iniciante", "pr": "SP", "c": "Hospedagem", "v": 955.5, "cod": "6111 - Associação CIB", "ref": "Mód 3_Iniciante_SP"}, {"p": "Gerencial", "m": "China In Box", "mod": 3, "niv": "Iniciante", "pr": "SP", "c": "Hospedagem", "v": 1433.25, "cod": "6111 - Associação CIB", "ref": "Mód 3_Iniciante_SP"}, {"p": "Gerencial", "m": "China In Box", "mod": 2, "niv": "Avançado", "pr": "SP", "c": "Hospedagem", "v": 399.0, "cod": "6111 - Associação CIB", "ref": "Mód 2_avançado_SP"}, {"p": "Gerencial", "m": "China In Box", "mod": 2, "niv": "Avançado", "pr": "SP", "c": "Hospedagem", "v": 798.0, "cod": "6111 - Associação CIB", "ref": "Mód 2_avançado_SP"}, {"p": "Operacional", "m": "China In Box", "mod": null, "niv": null, "pr": null, "c": "Hospedagem", "v": 955.5, "cod": "6111 - Associação CIB", "ref": ""}, {"p": "Operacional", "m": "China In Box", "mod": null, "niv": null, "pr": null, "c": "Hospedagem", "v": 1596.0, "cod": "6111 - Associação CIB", "ref": ""}, {"p": "Operacional", "m": "China In Box", "mod": null, "niv": null, "pr": null, "c": "Hospedagem", "v": 1596.0, "cod": "6111 - Associação CIB", "ref": ""}, {"p": "Operacional", "m": "China In Box", "mod": null, "niv": null, "pr": null, "c": "Hospedagem", "v": 477.0, "cod": "6111 - Associação CIB", "ref": ""}, {"p": "Operacional", "m": "China In Box", "mod": null, "niv": null, "pr": null, "c": "Hospedagem", "v": 1764.0, "cod": "6111 - Associação CIB", "ref": ""}, {"p": "Gerencial", "m": "Spoleto", "mod": 2, "niv": "Iniciante", "pr": "SP", "c": "Hospedagem", "v": 5050.0, "cod": "6011 - Associação Spoleto", "ref": "Mód 2_iniciante_SP"}, {"p": "Gerencial", "m": "Spoleto", "mod": 2, "niv": "Iniciante", "pr": "SP", "c": "Hospedagem", "v": 1433.25, "cod": "6011 - Associação Spoleto", "ref": "Mód 2_iniciante_SP"}, {"p": "Gerencial", "m": "Spoleto", "mod": 1, "niv": "Avançado", "pr": "SP", "c": "Hospedagem", "v": 7229.25, "cod": "6011 - Associação Spoleto", "ref": "Mód 1_avançado_SP"}, {"p": "Gerencial", "m": "Spoleto", "mod": 1, "niv": "Avançado", "pr": "SP", "c": "Hospedagem", "v": 1543.5, "cod": "6011 - Associação Spoleto", "ref": "Mód 1_avançado_SP"}, {"p": "Operacional", "m": "Spoleto", "mod": null, "niv": null, "pr": null, "c": "Hospedagem", "v": 3454.5, "cod": "6011 - Associação Spoleto", "ref": ""}, {"p": "Operacional", "m": "Spoleto", "mod": null, "niv": null, "pr": null, "c": "Hospedagem", "v": 6562.5, "cod": "6011 - Associação Spoleto", "ref": ""}, {"p": "Operacional", "m": "Spoleto", "mod": null, "niv": null, "pr": null, "c": "Hospedagem", "v": 5796.0, "cod": "6011 - Associação Spoleto", "ref": ""}, {"p": "Gerencial", "m": "Spoleto", "mod": 2, "niv": "Iniciante", "pr": "SP", "c": "Hospedagem", "v": 1065.75, "cod": "6011 - Associação Spoleto", "ref": "Mód 2_iniciante_SP"}, {"p": "Gerencial", "m": "Spoleto", "mod": 2, "niv": "Avançado", "pr": "SP", "c": "Hospedagem", "v": 4042.5, "cod": "6011 - Associação Spoleto", "ref": "Mód 2_Avançado_SP"}, {"p": "Gerencial", "m": "Spoleto", "mod": 3, "niv": "Iniciante", "pr": "SP", "c": "Hospedagem", "v": 5827.5, "cod": "6011 - Associação Spoleto", "ref": "Mód 3_iniciante_SP"}, {"p": "Gerencial", "m": "Spoleto", "mod": 3, "niv": "Iniciante", "pr": "SP", "c": "Hospedagem", "v": 2499.0, "cod": "6011 - Associação Spoleto", "ref": "Mód 3_iniciante_SP"}, {"p": "Gerencial", "m": "Spoleto", "mod": 2, "niv": "Avançado", "pr": "SP", "c": "Hospedagem", "v": 4698.75, "cod": "6011 - Associação Spoleto", "ref": "Mód 2_avançado_SP"}, {"p": "Gerencial", "m": "Spoleto", "mod": 2, "niv": "Avançado", "pr": "SP", "c": "Hospedagem", "v": 2709.0, "cod": "6011 - Associação Spoleto", "ref": "Mód 2_avançado_SP"}, {"p": "Gerencial", "m": "Spoleto", "mod": 3, "niv": "Iniciante", "pr": "SP", "c": "Hospedagem", "v": 3454.5, "cod": "6011 - Associação Spoleto", "ref": "Mód 3_iniciante_SP"}, {"p": "Gerencial", "m": "Gendai", "mod": 1, "niv": "Avançado", "pr": "SP", "c": "Hospedagem", "v": 477.0, "cod": "6311 - Associação Gendai", "ref": "Mód 1_avançado_SP"}, {"p": "Gerencial", "m": "Gendai", "mod": 1, "niv": "Avançado", "pr": "SP", "c": "Hospedagem", "v": 1433.25, "cod": "6311 - Associação Gendai", "ref": "Mód 1_avançado_SP"}, {"p": "Gerencial", "m": "Gendai", "mod": 1, "niv": "Iniciante", "pr": "SP", "c": "Hospedagem", "v": 477.75, "cod": "6311 - Associação Gendai", "ref": "Mód 1_iniciante_SP"}, {"p": "Operacional", "m": "Gendai", "mod": null, "niv": null, "pr": null, "c": "Hospedagem", "v": 955.5, "cod": "6311 - Associação Gendai", "ref": ""}, {"p": "Gerencial", "m": "Gendai", "mod": 2, "niv": "Avançado", "pr": "SP", "c": "Hospedagem", "v": 955.5, "cod": "6311 - Associação Gendai", "ref": "Mód 2_avançado_SP"}, {"p": "Operacional", "m": "Gendai", "mod": null, "niv": null, "pr": null, "c": "Hospedagem", "v": 955.5, "cod": "6311 - Associação Gendai", "ref": ""}, {"p": "Gerencial", "m": "Gendai", "mod": 3, "niv": "Iniciante", "pr": "SP", "c": "Hospedagem", "v": 1911.0, "cod": "6311 - Associação Gendai", "ref": "Mód 3_iniciante_SP"}, {"p": "Gerencial", "m": "Gendai", "mod": 3, "niv": "Iniciante", "pr": "SP", "c": "Hospedagem", "v": 477.75, "cod": "6311 - Associação Gendai", "ref": "Mód 3_iniciante_SP"}, {"p": "Gerencial", "m": "Koni", "mod": 2, "niv": "Iniciante", "pr": "SP", "c": "Hospedagem", "v": 1433.25, "cod": "6211 - Associação Koni", "ref": "Mód 2_iniciante_SP"}, {"p": "Gerencial", "m": "Koni", "mod": 2, "niv": "Iniciante", "pr": "SP", "c": "Hospedagem", "v": 477.75, "cod": "6211 - Associação Koni", "ref": "Mód 2_iniciante_SP"}, {"p": "Gerencial", "m": "Koni", "mod": 1, "niv": "Iniciante", "pr": "SP", "c": "Hospedagem", "v": 477.75, "cod": "6211 - Associação Koni", "ref": "Mód 1_iniciante_SP"}, {"p": "Gerencial", "m": "Koni", "mod": 1, "niv": "Avançado", "pr": "SP", "c": "Hospedagem", "v": 955.5, "cod": "6211 - Associação Koni", "ref": "Mód 1_avançado_SP"}, {"p": "Gerencial", "m": "Koni", "mod": 2, "niv": "Iniciante", "pr": "SP", "c": "Hospedagem", "v": 477.75, "cod": "6211 - Associação Koni", "ref": "Mód 2_iniciante_SP"}, {"p": "Gerencial", "m": "Koni", "mod": 3, "niv": "Iniciante", "pr": "SP", "c": "Hospedagem", "v": 477.75, "cod": "6211 - Associação Koni", "ref": "Mód 3_iniciante_SP"}, {"p": "Gerencial", "m": "Koni", "mod": 3, "niv": "Iniciante", "pr": "SP", "c": "Hospedagem", "v": 955.5, "cod": "6211 - Associação Koni", "ref": "Mód 3_iniciante_SP"}, {"p": "Gerencial", "m": "Spoleto", "mod": 3, "niv": "Iniciante", "pr": "SP", "c": "Coffee break", "v": 3300.0, "cod": "6011 - Associação Spoleto", "ref": "Mód 3_iniciante_SP"}, {"p": "Operacional", "m": "Koni", "mod": null, "niv": null, "pr": null, "c": "Insumos", "v": 1598.01, "cod": "6211 - Associação Koni", "ref": ""}, {"p": "Operacional", "m": "Koni", "mod": null, "niv": null, "pr": null, "c": "Insumos", "v": 110.97, "cod": "6212 - Associação Koni", "ref": ""}, {"p": "Operacional", "m": "Gendai", "mod": null, "niv": null, "pr": null, "c": "Insumos", "v": 2980.0, "cod": "6311 - Associação Gendai", "ref": ""}, {"p": "Operacional", "m": "Koni", "mod": null, "niv": null, "pr": null, "c": "Coffee break", "v": 90.09, "cod": "6211 - Associação Koni", "ref": ""}, {"p": "Operacional", "m": "Koni", "mod": null, "niv": null, "pr": null, "c": "Coffee break", "v": 404.0, "cod": "6211 - Associação Koni", "ref": ""}, {"p": "Operacional", "m": "Koni", "mod": null, "niv": null, "pr": null, "c": "Coffee break", "v": 367.71, "cod": "6211 - Associação Koni", "ref": ""}, {"p": "Operacional", "m": "Koni", "mod": null, "niv": null, "pr": null, "c": "Almoço", "v": 3400.8, "cod": "6211 - Associação Koni", "ref": ""}, {"p": "Operacional", "m": "Koni", "mod": null, "niv": null, "pr": null, "c": "Material de apoio", "v": 65.0, "cod": "6211 - Associação Koni", "ref": ""}, {"p": "Operacional", "m": "Koni", "mod": null, "niv": null, "pr": null, "c": "Material de apoio", "v": 19.98, "cod": "6211 - Associação Koni", "ref": ""}, {"p": "Operacional", "m": "Koni", "mod": null, "niv": null, "pr": null, "c": "Insumos", "v": 761.6, "cod": "6211 - Associação Koni", "ref": ""}, {"p": "Operacional", "m": "Koni", "mod": null, "niv": null, "pr": null, "c": "Deslocamento", "v": 50.06, "cod": "6211 - Associação Koni", "ref": ""}, {"p": "Operacional", "m": "Koni", "mod": null, "niv": null, "pr": null, "c": "Hospedagem", "v": 680.0, "cod": "6211 - Associação Koni", "ref": ""}, {"p": "Gerencial", "m": "China In Box", "mod": 2, "niv": "Avançado", "pr": "RJ", "c": "Hospedagem", "v": 340.0, "cod": "6111 - Associação CIB", "ref": "Mód 2_avançado_RJ"}, {"p": "Gerencial", "m": "China In Box", "mod": 2, "niv": "Avançado", "pr": "RJ", "c": "Hospedagem", "v": 680.0, "cod": "6112 - Associação CIB", "ref": "Mód 2_avançado_RJ"}, {"p": "Gerencial", "m": "China In Box", "mod": 2, "niv": "Avançado", "pr": "RJ", "c": "Hospedagem", "v": 1020.0, "cod": "6111 - Associação CIB", "ref": "Mód 2_avançado_RJ"}, {"p": "Operacional", "m": "Koni", "mod": null, "niv": null, "pr": null, "c": "Coffee break", "v": 640.0, "cod": "6211 - Associação Koni", "ref": ""}, {"p": "Operacional", "m": "Gendai", "mod": null, "niv": null, "pr": null, "c": "Insumos", "v": 2980.0, "cod": "6311 - Associação Gendai", "ref": ""}, {"p": "Gerencial", "m": "Spoleto", "mod": 4, "niv": "Iniciante", "pr": "RJ", "c": "Coffee break", "v": 3634.0, "cod": "6011 - Associação Spoleto", "ref": "Mód 4_iniciante_RJ"}, {"p": "Gerencial", "m": "Gendai", "mod": 4, "niv": "Iniciante", "pr": "RJ", "c": "Coffee break", "v": 2595.0, "cod": "6311 - Associação Gendai", "ref": "Mód 4_iniciante_RJ"}, {"p": "Gerencial", "m": "China In Box", "mod": 4, "niv": "Iniciante", "pr": "RJ", "c": "Almoço", "v": 822.4, "cod": "6111 - Associação CIB", "ref": "Mód 4_iniciante_RJ"}, {"p": "Gerencial", "m": "Koni", "mod": 4, "niv": "Iniciante", "pr": "RJ", "c": "Almoço", "v": 1512.6, "cod": "6211 - Associação Koni", "ref": "Mód 4_iniciante_RJ"}, {"p": "Gerencial", "m": "Spoleto", "mod": 4, "niv": "Iniciante", "pr": "RJ", "c": "Almoço", "v": 958.3, "cod": "6011 - Associação Spoleto", "ref": "Mód 4_iniciante_RJ"}, {"p": "Gerencial", "m": "China In Box", "mod": 4, "niv": "Iniciante", "pr": "RJ", "c": "Almoço", "v": 1382.2, "cod": "6111 - Associação CIB", "ref": "Mód 4_iniciante_RJ"}, {"p": "Gerencial", "m": "Koni", "mod": 3, "niv": "Avançado", "pr": "RJ", "c": "Almoço", "v": 1177.9, "cod": "6211 - Associação Koni", "ref": "Mód 3_avançado_RJ"}, {"p": "Gerencial", "m": "Spoleto", "mod": 3, "niv": "Avançado", "pr": "RJ", "c": "Almoço", "v": 1114.1, "cod": "6011 - Associação Spoleto", "ref": "Mód 3_avançado_RJ"}, {"p": "Gerencial", "m": "Koni", "mod": 3, "niv": "Avançado", "pr": "RJ", "c": "Almoço", "v": 2849.5, "cod": "6211 - Associação Koni", "ref": "Mód 3_avançado_RJ"}, {"p": "Gerencial", "m": "China In Box", "mod": 4, "niv": "Iniciante", "pr": "RJ", "c": "Aéreo", "v": 1803.87, "cod": "6111 - Associação CIB", "ref": "Mód 4_iniciante_RJ"}, {"p": "Gerencial", "m": "Spoleto", "mod": 4, "niv": "Iniciante", "pr": "RJ", "c": "Hospedagem", "v": 4488.0, "cod": "6011 - Associação Spoleto", "ref": "Mód 4_iniciante_RJ"}, {"p": "Gerencial", "m": "Spoleto", "mod": 4, "niv": "Iniciante", "pr": "RJ", "c": "Coffee break", "v": 3668.0, "cod": "6011 - Associação Spoleto", "ref": "Mód 4_iniciante_RJ"}, {"p": "Gerencial", "m": "Gendai", "mod": 3, "niv": "Avançado", "pr": "RJ", "c": "Coffee break", "v": 2550.0, "cod": "6311 - Associação Gendai", "ref": "Mód 3_avançado_RJ"}, {"p": "Gerencial", "m": "Gendai", "mod": 3, "niv": "Iniciante", "pr": "SP", "c": "Almoço", "v": 2422.84, "cod": "6311 - Associação Gendai", "ref": "Mód 3_iniciante_SP"}, {"p": "Gerencial", "m": "Spoleto", "mod": 3, "niv": "Iniciante", "pr": "SP", "c": "Coffee break", "v": 63.98, "cod": "6011 - Associação Spoleto", "ref": "Mód 3_iniciante_SP"}, {"p": "Gerencial", "m": "Spoleto", "mod": 4, "niv": "Iniciante", "pr": "SP", "c": "Coffee break", "v": 599.8, "cod": "6011 - Associação Spoleto", "ref": "Mód 4_iniciante_SP"}, {"p": "Gerencial", "m": "Spoleto", "mod": 4, "niv": "Iniciante", "pr": "SP", "c": "Coffee break", "v": 109.48, "cod": "6011 - Associação Spoleto", "ref": "Mód 4_iniciante_SP"}, {"p": "Gerencial", "m": "Spoleto", "mod": 4, "niv": "Iniciante", "pr": "SP", "c": "Almoço", "v": 1595.7, "cod": "6011 - Associação Spoleto", "ref": "Mód 4_iniciante_SP"}, {"p": "Gerencial", "m": "Spoleto", "mod": 4, "niv": "Iniciante", "pr": "SP", "c": "Almoço", "v": 1418.4, "cod": "6011 - Associação Spoleto", "ref": "Mód 4_iniciante_SP"}, {"p": "Gerencial", "m": "Spoleto", "mod": 4, "niv": "Iniciante", "pr": "SP", "c": "Almoço", "v": 1477.5, "cod": "6011 - Associação Spoleto", "ref": "Mód 4_iniciante_SP"}, {"p": "Gerencial", "m": "China In Box", "mod": 4, "niv": "Iniciante", "pr": "SP", "c": "Almoço", "v": 1241.1, "cod": "6111 - Associação CIB", "ref": "Mód 4_iniciante_SP"}, {"p": "Gerencial", "m": "Spoleto", "mod": 3, "niv": "Avançado", "pr": "SP", "c": "Coffee break", "v": 458.92, "cod": "6011 - Associação Spoleto", "ref": "Mód 3_avançado_SP"}, {"p": "Gerencial", "m": "Spoleto", "mod": 3, "niv": "Avançado", "pr": "SP", "c": "Almoço", "v": 1300.2, "cod": "6011 - Associação Spoleto", "ref": "Mód 3_avançado_SP"}, {"p": "Gerencial", "m": "China In Box", "mod": 3, "niv": "Avançado", "pr": "SP", "c": "Almoço", "v": 1418.4, "cod": "6111 - Associação CIB", "ref": "Mód 3_avançado_SP"}, {"p": "Gerencial", "m": "Spoleto", "mod": 3, "niv": "Avançado", "pr": "SP", "c": "Coffee break", "v": 599.8, "cod": "6011 - Associação Spoleto", "ref": "Mód 3_avançado_SP"}, {"p": "Gerencial", "m": "Spoleto", "mod": 3, "niv": "Avançado", "pr": "SP", "c": "Almoço", "v": 1182.0, "cod": "6011 - Associação Spoleto", "ref": "Mód 3_avançado_SP"}, {"p": "Gerencial", "m": "Gendai", "mod": 3, "niv": "Avançado", "pr": "SP", "c": "Almoço", "v": 945.0, "cod": "6311 - Associação Gendai", "ref": "Mód 3_avançado_SP"}, {"p": "Gerencial", "m": "Gendai", "mod": 4, "niv": "Iniciante", "pr": "SP", "c": "Almoço", "v": 1182.0, "cod": "6311 - Associação Gendai", "ref": "Mód 4_iniciante_SP"}, {"p": "Gerencial", "m": "Gendai", "mod": 4, "niv": "Iniciante", "pr": "SP", "c": "Coffee break", "v": 1230.7, "cod": "6311 - Associação Gendai", "ref": "Mód 4_iniciante_SP"}, {"p": "Gerencial", "m": "Koni", "mod": 4, "niv": "Iniciante", "pr": "SP", "c": "Coffee break", "v": 116.0, "cod": "6211 - Associação Koni", "ref": "Mód 4_iniciante_SP"}, {"p": "Gerencial", "m": "Gendai", "mod": 4, "niv": "Iniciante", "pr": "SP", "c": "Coffee break", "v": 1069.0, "cod": "6311 - Associação Gendai", "ref": "Mód 4_iniciante_SP"}, {"p": "Gerencial", "m": "Spoleto", "mod": 4, "niv": "Iniciante", "pr": "SP", "c": "Coffee break", "v": 1016.0, "cod": "6011 - Associação Spoleto", "ref": "Mód 4_iniciante_SP"}], "orc": {"Gerencial": {"Koni": 50839.9, "Spoleto": 362292.19, "China In Box": 118731.97, "Gendai": 50662.7}, "Operacional": {"Koni": 83700, "Spoleto": 161000, "China In Box": 120600, "Gendai": 120600}}};
+const SNAPSHOT_ORC = D.orc;
+const BR=["China In Box","Gendai","Koni","Spoleto"];
+const SHORT={"China In Box":"CIB","Gendai":"Gendai","Koni":"Koni","Spoleto":"Spoleto"};
+const CVAR={"China In Box":"--s1","Gendai":"--s2","Koni":"--s3","Spoleto":"--s4"};
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const col=b=>css(CVAR[b]);
+const fmt=n=>n.toLocaleString('pt-BR');
+const pct=(n,d=0)=>(n*100).toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d})+'%';
+const brl=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+const brl2=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const kbrl=n=>'R$ '+(n/1000).toLocaleString('pt-BR',{maximumFractionDigits:1})+' mil';
+const S={prog:"Consolidado",marca:"Conjunto"};
+const PROGS=["Gerencial","Operacional"];
 
-async function enviar() {
+const root=document.documentElement;
+try{const t=localStorage.getItem('eg-theme');if(t)root.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)root.dataset.theme='dark';}catch(e){}
+document.getElementById('themeBtn').onclick=()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('eg-theme',root.dataset.theme)}catch(e){};render();};
 
+function seg(id,key,opts,labels={}){
+  const el=document.getElementById(id);
+  el.innerHTML=opts.map(o=>`<button type="button" data-v="${o}" aria-pressed="${S[key]===o}">${CVAR[o]?`<i class="dot" style="background:var(${CVAR[o]})"></i>`:''}${labels[o]||SHORT[o]||o}</button>`).join('');
+  el.onclick=e=>{const b=e.target.closest('button');if(!b)return;S[key]=b.dataset.v;[...el.children].forEach(c=>c.setAttribute('aria-pressed',c===b));render();};
+}
+seg('fProg','prog',["Consolidado","Gerencial","Operacional"],{Consolidado:"Gerencial + Operacional",Gerencial:"Escola Gerencial",Operacional:"Escola Operacional"});
+seg('fMarca','marca',["Conjunto",...BR]);
+const progs=()=>S.prog==="Consolidado"?PROGS:[S.prog];
+const brands=()=>S.marca==="Conjunto"?BR:[S.marca];
+const rowsF=(ps=progs(),bs=null)=>D.rows.filter(r=>ps.includes(r.p)&&(bs?bs.includes(r.m):(S.marca==="Conjunto"||r.m===S.marca)));
+const sum=a=>a.reduce((x,r)=>x+r.v,0);
+const orc=(ps,bs)=>ps.reduce((a,p)=>a+bs.reduce((x,b)=>x+D.orc[p][b],0),0);
+const real=(ps,bs)=>sum(D.rows.filter(r=>ps.includes(r.p)&&bs.includes(r.m)));
+const status=u=>u>1?["c-bad","✕ Acima do orçado"]:u>=.8?["c-warn","▲ Atenção"]:["c-good","● Dentro do orçado"];
 
-  const nome =
-    document.getElementById("nome").value.trim();
+/* tooltip & chart helpers */
+const tip=document.getElementById('tip');
+document.addEventListener('mousemove',e=>{const t=e.target.closest('[data-tip]');if(!t){tip.style.opacity=0;return;}
+  tip.innerHTML=t.dataset.tip;tip.style.opacity=1;const w=tip.offsetWidth,h=tip.offsetHeight;let x=e.clientX+14,y=e.clientY+14;
+  if(x+w>innerWidth-8)x=e.clientX-w-14;if(y+h>innerHeight-8)y=e.clientY-h-14;tip.style.left=x+'px';tip.style.top=y+'px';});
+const tipRows=(title,rows,foot)=>`<b>${title}</b>`+rows.map(r=>`<div class="r"><span class="k">${r[2]?`<i class="dot" style="background:${r[2]}"></i>`:''}${r[0]}</span><span>${r[1]}</span></div>`).join('')+(foot?`<div class="r" style="border-top:1px solid #333;margin-top:4px;padding-top:4px"><span class="k">${foot[0]}</span><b>${foot[1]}</b></div>`:'');
+const legend=(id,items)=>document.getElementById(id).innerHTML=items.map(([n,c])=>`<span><i class="dot" style="background:${c}"></i>${n}</span>`).join('');
+const W=el=>Math.max(280,el.clientWidth);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function niceMax(v){if(v<=0)return 1;const p=Math.pow(10,Math.floor(Math.log10(v)));const m=v/p;return(m<=1?1:m<=2?2:m<=2.5?2.5:m<=5?5:10)*p;}
+const axK=v=>v>=1000?(v/1000).toLocaleString('pt-BR',{maximumFractionDigits:0})+' mil':fmt(v);
+function rr(x,y,w,h,r,top){if(h<=0||w<=0)return'';r=Math.min(r,w/2,h);
+  return top?`M${x},${y+h}V${y+r}Q${x},${y} ${x+r},${y}H${x+w-r}Q${x+w},${y} ${x+w},${y+r}V${y+h}Z`
+            :`M${x},${y}H${x+w-r}Q${x+w},${y} ${x+w},${y+r}V${y+h-r}Q${x+w},${y+h} ${x+w-r},${y+h}H${x}Z`;}
+function vstack(el,cats,series,{h=290,fmtV=kbrl}={}){
+  const w=W(el),m={t:22,r:8,b:34,l:50},iw=w-m.l-m.r,ih=h-m.t-m.b;
+  const tots=cats.map((_,i)=>series.reduce((a,s)=>a+s.values[i],0));const max=niceMax(Math.max(...tots,1));
+  const step=iw/cats.length,bw=Math.min(54,step*.58);let g='';
+  for(let k=0;k<=4;k++){const y=m.t+ih-ih*k/4;g+=`<line class="${k?'gl':'ax'}" x1="${m.l}" x2="${w-m.r}" y1="${y}" y2="${y}"/><text x="${m.l-6}" y="${y+4}" text-anchor="end">${axK(max*k/4)}</text>`;}
+  cats.forEach((c,i)=>{const x=m.l+step*i+(step-bw)/2;let y0=m.t+ih;
+    const vis=series.filter(s=>s.values[i]>0);
+    vis.forEach((s,k)=>{const hh=s.values[i]/max*ih,gap=k>0?2:0;g+=`<path d="${rr(x,y0-hh+gap,bw,Math.max(0,hh-gap),4,k===vis.length-1)}" fill="${s.color}"/>`;y0-=hh;});
+    g+=`<text class="val" x="${x+bw/2}" y="${y0-6}" text-anchor="middle">${axK(Math.round(tots[i]))}</text><text x="${x+bw/2}" y="${h-m.b+18}" text-anchor="middle">${c}</text>`;
+    g+=`<rect class="hit" x="${m.l+step*i}" y="${m.t}" width="${step}" height="${ih}" data-tip="${esc(tipRows(c,series.map(s=>[s.name,brl(s.values[i]),s.color]),series.length>1?['Total',brl(tots[i])]:null))}"/>`;});
+  el.innerHTML=`<svg viewBox="0 0 ${w} ${h}" height="${h}">${g}</svg>`;}
+function vgroup(el,cats,series,{h=290}={}){
+  const w=W(el),m={t:22,r:8,b:34,l:50},iw=w-m.l-m.r,ih=h-m.t-m.b;
+  const max=niceMax(Math.max(...series.flatMap(s=>s.values),1));const step=iw/cats.length;const bw=Math.min(26,step*.72/series.length);let g='';
+  for(let k=0;k<=4;k++){const y=m.t+ih-ih*k/4;g+=`<line class="${k?'gl':'ax'}" x1="${m.l}" x2="${w-m.r}" y1="${y}" y2="${y}"/><text x="${m.l-6}" y="${y+4}" text-anchor="end">${axK(max*k/4)}</text>`;}
+  cats.forEach((c,i)=>{const gx=m.l+step*i+(step-bw*series.length-2*(series.length-1))/2;
+    series.forEach((s,j)=>{const v=s.values[i],hh=v/max*ih,x=gx+j*(bw+2);g+=`<path d="${rr(x,m.t+ih-hh,bw,hh,4,true)}" fill="${s.color}"/>`;});
+    g+=`<text x="${m.l+step*i+step/2}" y="${h-m.b+18}" text-anchor="middle">${c}</text>`;
+    g+=`<rect class="hit" x="${m.l+step*i}" y="${m.t}" width="${step}" height="${ih}" data-tip="${esc(tipRows(c,series.map(s=>[s.name,brl(s.values[i]),s.color])))}"/>`;});
+  el.innerHTML=`<svg viewBox="0 0 ${w} ${h}" height="${h}">${g}</svg>`;}
+function hbars(el,items,{row=34,lab=130,label}={}){
+  const w=W(el),lw=Math.min(lab,w*.4),vw=120,h=items.length*row+6,iw=w-lw-vw;const mx=niceMax(Math.max(...items.map(d=>d.v),1));let g='';
+  items.forEach((d,i)=>{const y=i*row+4,bh=Math.min(18,row*.55),bwid=Math.max(d.v>0?3:0,d.v/mx*iw);
+    g+=`<text x="0" y="${y+bh/2+4}" style="fill:var(--text)">${d.n}</text><rect x="${lw}" y="${y}" width="${iw}" height="${bh}" rx="4" fill="var(--grid)" opacity=".55"/>`;
+    g+=`<path d="${rr(lw,y,bwid,bh,4,false)}" fill="${d.c}"/><text class="val" x="${lw+bwid+8}" y="${y+bh/2+4}">${label(d)}</text>`;
+    g+=`<rect class="hit" x="0" y="${y-4}" width="${w}" height="${row}" data-tip="${esc(d.tip)}"/>`;});
+  el.innerHTML=`<svg viewBox="0 0 ${w} ${h}" height="${h}">${g}</svg>`;}
+/* bullet: orçado track + realizado bar */
+function bullet(el,items){
+  const w=W(el),lw=88,vw=150,row=74,h=items.length*row+4,iw=w-lw-vw;
+  const mx=Math.max(...items.flatMap(d=>[d.o,d.r]),1)*1.02;let g='';
+  items.forEach((d,i)=>{const y=i*row+8,th=26,bh=12,ow=d.o/mx*iw,rw=Math.max(3,d.r/mx*iw),u=d.r/(d.o||1);
+    g+=`<text x="0" y="${y+th/2+4}" style="fill:var(--text);font-weight:600">${SHORT[d.n]||d.n}</text>`;
+    g+=`<rect x="${lw}" y="${y}" width="${ow}" height="${th}" rx="5" fill="${d.c}" opacity=".18"/>`;
+    g+=`<path d="${rr(lw,y+(th-bh)/2,rw,bh,4,false)}" fill="${d.c}"/>`;
+    g+=`<line x1="${lw+ow}" x2="${lw+ow}" y1="${y-4}" y2="${y+th+4}" stroke="var(--text)" stroke-width="2"/>`;
+    g+=`<text class="val" x="${lw+Math.max(ow,rw)+10}" y="${y+11}">${pct(u,1)}${u>1?' <tspan class="over" style="fill:var(--bad)">acima</tspan>':''}</text>`;
+    g+=`<text x="${lw+Math.max(ow,rw)+10}" y="${y+26}" style="font-size:11px">${kbrl(d.r)} de ${kbrl(d.o)}</text>`;
+    g+=`<rect class="hit" x="0" y="${y-8}" width="${w}" height="${row}" data-tip="${esc(tipRows(d.n,[['Orçado',brl2(d.o)],['Realizado',brl2(d.r),d.c],[d.o-d.r>=0?'Saldo':'Excedente',brl2(Math.abs(d.o-d.r))]],['Utilizado',pct(u,1)]))}"/>`;});
+  el.innerHTML=`<svg viewBox="0 0 ${w} ${h+4}" height="${h+4}">${g}</svg>`;}
 
+function render(){
+  const ps=progs(),bs=brands();
+  const progTxt=S.prog==="Consolidado"?"Gerencial + Operacional":"Escola "+S.prog, marcaTxt=S.marca==="Conjunto"?"todas as marcas":S.marca;
+  document.getElementById('insSub').textContent=`${progTxt} · ${marcaTxt}`;
+  const R=rowsF();const O=orc(ps,bs);const Re=sum(R);const U=Re/O;const st=status(U);
+  const cats={};R.forEach(r=>cats[r.c]=(cats[r.c]||0)+r.v);const catArr=Object.entries(cats).sort((a,b)=>b[1]-a[1]);
+  const semMarca=S.marca==="Conjunto"?sum(R.filter(r=>!BR.includes(r.m))):0;
+  const K=[
+    ["Orçado",brl(O),progTxt],
+    ["Realizado",brl(Re),semMarca?`inclui ${brl(semMarca)} sem marca`:`${fmt(R.length)} lançamentos`],
+    ["% utilizado",pct(U,1),`<span class="chip ${st[0]}">${st[1]}</span>`],
+    [O-Re>=0?"Saldo disponível":"Excedente",brl(Math.abs(O-Re)),O-Re>=0?`${pct(1-U,1)} do orçamento livre`:`<span class="chip c-bad">✕ ${pct(U-1,1)} acima</span>`],
+    ["Ticket médio",brl(Re/(R.length||1)),`por lançamento · ${fmt(R.length)} no total`],
+    ["Maior categoria",catArr[0]?catArr[0][0]:'—',catArr[0]?`${brl(catArr[0][1])} · ${pct(catArr[0][1]/Re)} do realizado`:'']
+  ];
+  document.getElementById('kpis').innerHTML=K.map((k,i)=>`<div class="kpi"><div class="l">${k[0]}</div><div class="v${i===5?' sm':''}">${k[1]}</div><div class="s">${k[2]}</div></div>`).join('');
 
-  const cpf =
-    document.getElementById("cpf").value.trim();
+  /* bullet */
+  bullet(document.getElementById('cBullet'),S.marca==="Conjunto"?BR.map(b=>({n:b,c:col(b),o:orc(ps,[b]),r:real(ps,[b])})):[...PROGS,"Consolidado"].map(p=>{const pp=p==="Consolidado"?PROGS:[p];return {n:p,c:col(S.marca),o:orc(pp,[S.marca]),r:real(pp,[S.marca])};}));
 
+  /* usage matrix */
+  const cell=(o,r)=>{const u=r/(o||1),s=status(u);const c=u>1?'var(--bad)':u>=.8?'var(--warn)':'var(--good)';
+    return `<td><div style="display:flex;align-items:center;gap:10px"><div class="prog" style="flex:1"><i style="width:${Math.min(u,1)*100}%;background:${c}"></i>${u>1?'<b></b>':''}</div><span class="pct" style="width:48px;text-align:right">${pct(u,1)}</span></div><div class="muted" style="font-size:11px;margin-top:3px">${kbrl(r)} de ${kbrl(o)}</div></td>`;};
+  let tu=`<table><thead><tr><th>Marca</th><th>Escola Gerencial</th><th>Escola Operacional</th><th>Consolidado</th></tr></thead><tbody>`;
+  [...BR,"Conjunto"].forEach(b=>{const bb=b==="Conjunto"?BR:[b];const dim=S.marca!=="Conjunto"&&S.marca!==b&&b!=="Conjunto";
+    const rTot=p=>b==="Conjunto"?sum(D.rows.filter(r=>p.includes(r.p))):real(p,bb);
+    tu+=`<tr style="opacity:${dim?.4:1}"><td style="white-space:nowrap">${b==="Conjunto"?'<b>Conjunto</b>':`<i class="dot" style="background:${col(b)};margin-right:7px"></i>${SHORT[b]}`}</td>${cell(orc(["Gerencial"],bb),rTot(["Gerencial"]))}${cell(orc(["Operacional"],bb),rTot(["Operacional"]))}${cell(orc(PROGS,bb),rTot(PROGS))}</tr>`;});
+  document.getElementById('tUse').innerHTML=tu+'</tbody></table>';
 
-  const nascimento =
-    document.getElementById("nascimento").value.trim();
+  /* categories */
+  document.getElementById('catSub').textContent=`${progTxt} · ${marcaTxt} · % do realizado`;
+  hbars(document.getElementById('cCat'),catArr.map(([n,v])=>({n,v,c:css('--seq2'),tip:`<b>${n}</b><br>${brl2(v)} · ${pct(v/Re,1)} do realizado<br>${R.filter(r=>r.c===n).length} lançamentos`})),{label:d=>`${kbrl(d.v)} · ${pct(d.v/Re)}`});
+  const allCats=[...new Set(D.rows.map(r=>r.c))];
+  const cm={};let hmMax=1;BR.forEach(b=>allCats.forEach(c=>{const v=sum(D.rows.filter(r=>ps.includes(r.p)&&r.m===b&&r.c===c));cm[b+c]=v;hmMax=Math.max(hmMax,v);}));
+  const catOrder=allCats.map(c=>[c,BR.reduce((a,b)=>a+cm[b+c],0)]).sort((a,b)=>b[1]-a[1]);
+  let tc=`<table><thead><tr><th>Categoria</th>${BR.map(b=>`<th class="n">${SHORT[b]}</th>`).join('')}<th class="n">Total</th></tr></thead><tbody>`;
+  catOrder.forEach(([c,t])=>{tc+=`<tr><td>${c}</td>${BR.map(b=>{const v=cm[b+c],a=v/hmMax;return `<td class="n" style="opacity:${bs.includes(b)?1:.3}"><span class="heat" style="background:color-mix(in srgb, var(--s1) ${Math.round(a*85)}%, transparent);color:${a>.55?'#fff':'var(--text)'}" data-tip="${esc(`<b>${b} · ${c}</b><br>${brl2(v)}`)}">${v?(v/1000).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1}):'–'}</span></td>`;}).join('')}<td class="n"><b>${(t/1000).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})}</b></td></tr>`;});
+  document.getElementById('tCat').innerHTML=tc+'</tbody></table>';
 
+  /* módulos (gerencial) */
+  const G=D.rows.filter(r=>r.p==="Gerencial"&&r.niv&&bs.includes(r.m));
+  const mods=[["Iniciante",1],["Iniciante",2],["Iniciante",3],["Iniciante",4],["Avançado",1],["Avançado",2],["Avançado",3]];
+  const ml=([n,k])=>`${n==="Iniciante"?"Ini":"Av"} · M${k}`;
+  legend('lgMod',bs.map(b=>[b,col(b)]));
+  vstack(document.getElementById('cMod'),mods.map(ml),bs.map(b=>({name:b,color:col(b),values:mods.map(([n,k])=>sum(G.filter(r=>r.m===b&&r.niv===n&&r.mod===k)))})));
+  const prc=[["São Paulo","SP",css('--seq2')],["Rio de Janeiro","RJ",css('--seq1')]];
+  legend('lgPr',prc.map(p=>[p[0],p[2]]));
+  vgroup(document.getElementById('cPr'),mods.map(ml),prc.map(([n,c,co])=>({name:n,color:co,values:mods.map(([nv,k])=>sum(G.filter(r=>r.pr===c&&r.niv===nv&&r.mod===k)))})));
 
-  const celular =
-    document.getElementById("celular").value.trim();
-
-
-  const restaurante =
-    document.getElementById("restaurante").value.trim();
-
-
-
-const email =
-  document.getElementById("email").value.trim();
-
-const hospedagem =
-  document.querySelector('input[name="hospedagem"]:checked')?.value || "";
-
-const genero =
-  document.querySelector('input[name="genero"]:checked')?.value || "";
-
-const turma =
-  document.getElementById("turma").value.trim();
-
-
-
-  const datas =
-    document.getElementById("datas").value.trim();
-
-
-  /* =========================
-     VALIDAÇÃO
-     ========================= */
-
-  if (
-    !nome ||
-    !cpf ||
-    !nascimento ||
-    !celular ||
-    !restaurante ||
-    !email ||
-    !turma ||
-    !datas
-  ) {
-
-    alert(
-      "Por favor, preencha todos os campos antes de enviar."
-    );
-
-    return;
-
+  /* insights */
+  const I=[];
+  const br=BR.map(b=>({b,o:orc(ps,[b]),r:real(ps,[b])})).map(d=>({...d,u:d.r/d.o}));
+  const over=br.filter(d=>d.u>1);
+  const overCells=[];BR.forEach(b=>PROGS.forEach(p=>{const o=orc([p],[b]),r=real([p],[b]);if(r>o)overCells.push([b,p,r/o,r-o]);}));
+  overCells.filter(x=>bs.includes(x[0])).slice(0,1).forEach(([b,p,u,d])=>I.push(`<b>${b}</b> estourou o orçamento da <b>Escola ${p}</b>: <b>${pct(u,1)}</b> utilizado (${brl(d)} acima).`));
+  if(S.marca==="Conjunto"){
+    if(over.length)I.push(`<b>${over.map(d=>d.b).join(', ')}</b> já passou do orçado: <b>${pct(over[0].u,1)}</b> utilizado (${brl(over[0].r-over[0].o)} acima).`);
+    else{const top=[...br].sort((a,b)=>b.u-a.u)[0];I.push(`Maior consumo do orçamento: <b>${top.b}</b>, com <b>${pct(top.u,1)}</b> utilizado.`);}
+    const low=[...br].sort((a,b)=>a.u-b.u)[0];I.push(`Menor consumo: <b>${low.b}</b>, só <b>${pct(low.u,1)}</b> do orçado (${brl(low.o-low.r)} livres).`);
+    const sp=br.find(d=>d.b==="Spoleto");I.push(`<b>Spoleto</b> responde por <b>${pct(sp.r/br.reduce((a,d)=>a+d.r,0))}</b> do realizado das marcas.`);
+  }else{
+    const d=br.find(x=>x.b===S.marca);
+    I.push(`<b>${S.marca}</b> usou <b>${pct(d.u,1)}</b> do orçado em ${progTxt} (${brl(d.r)} de ${brl(d.o)}).`);
+    const g=real(["Gerencial"],[S.marca])/orc(["Gerencial"],[S.marca]),o=real(["Operacional"],[S.marca])/orc(["Operacional"],[S.marca]);
+    I.push(`Na Escola Gerencial o uso é de <b>${pct(g,1)}</b>; na Operacional, <b>${pct(o,1)}</b>.`);
+    const share=d.r/br.reduce((a,x)=>a+x.r,0);I.push(`Representa <b>${pct(share,1)}</b> do realizado de todas as marcas no recorte.`);
   }
+  if(catArr.length>1)I.push(`<b>${catArr[0][0]}</b> e <b>${catArr[1][0]}</b> somam <b>${pct((catArr[0][1]+catArr[1][1])/Re)}</b> das despesas.`);
+  const mt=mods.map(m=>[ml(m),sum(G.filter(r=>r.niv===m[0]&&r.mod===m[1]))]).sort((a,b)=>b[1]-a[1]);
+  if(I.length<4&&mt[0][1])I.push(`Módulo mais caro da Gerencial: <b>${mt[0][0]}</b> (${brl(mt[0][1])}).`);
+  document.getElementById('insights').innerHTML=I.slice(0,4).map(t=>`<div class="ins">${t}</div>`).join('');
+  renderLanc();
+}
+const fc=document.getElementById('fCat');
+function fillCats(){const cur=fc.value;fc.innerHTML='<option value="">Todas as categorias</option>'+[...new Set(D.rows.map(r=>r.c))].sort().map(c=>`<option${c===cur?' selected':''}>${c}</option>`).join('');}
+function renderLanc(){
+  const q=document.getElementById('q').value.trim().toLowerCase(),c=fc.value;
+  let L=rowsF().filter(r=>(!c||r.c===c)&&(!q||[r.ref,r.c,r.cod,r.m].join(' ').toLowerCase().includes(q))).sort((a,b)=>b.v-a.v);
+  document.getElementById('lCount').textContent=`${fmt(L.length)} lançamentos · ${brl2(sum(L))}`;
+  let t=`<table><thead><tr><th>Programa</th><th>Marca</th><th>Associação</th><th>Módulo / período</th><th>Categoria</th><th class="n">Valor</th></tr></thead><tbody>`;
+  L.forEach(r=>{t+=`<tr><td>Escola ${r.p}</td><td>${BR.includes(r.m)?`<i class="dot" style="background:${col(r.m)};margin-right:6px"></i>${SHORT[r.m]}`:'<span class="muted">Ensino</span>'}</td><td class="muted">${esc(r.cod)}</td><td>${esc(r.ref)||'<span class="muted">—</span>'}</td><td>${r.c}</td><td class="n">${brl2(r.v)}</td></tr>`;});
+  document.getElementById('tLanc').innerHTML=t+'</tbody></table>';
+}
+document.getElementById('q').oninput=renderLanc;fc.onchange=renderLanc;
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(render,120)});
 
-
-  const dataParticipacao = datas;
-
-
-  /* =========================
-     DADOS ENVIADOS
-     ========================= */
-
-
-const dadosEnviar = {
-  nome: nome,
-  cpf: cpf.replace(/\D/g, ''),
-  nascimento: nascimento,
-  celular: celular.replace(/\D/g, ''),
-  marca: document.getElementById("marca").value,
-  restaurante: restaurante,
-  email: email,
-  hospedagem: hospedagem,
-  genero: genero,
-  turma: turma,
-  datas: datas
+/* ===== Carregamento da base ===== */
+const BASE_FILE='dados/orcamento_escolas.xlsx';
+const info=document.getElementById('baseInfo'),banner=document.getElementById('banner');
+function showBanner(html,kind){banner.style.display=html?'block':'none';banner.innerHTML=html||'';
+  banner.style.borderLeft=html?`3px solid var(${kind==='warn'?'--warn':kind==='bad'?'--bad':'--accent'})`:'';}
+function apply(parsed,label){
+  const orcOk=!!parsed.orc;D={rows:parsed.rows,orc:parsed.orc||SNAPSHOT_ORC};
+  info.innerHTML=label;fillCats();render();
+  return orcOk;
+}
+const dt=d=>d.toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+async function init(){
+  fillCats();render();info.innerHTML='Base: versão incorporada';
+  if(location.protocol==='file:'){showBanner('Aberto direto do computador: mostrando a base incorporada no arquivo. Publicado no GitHub, o painel lê automaticamente <b>'+BASE_FILE+'</b>.','info');return;}
+  try{
+    const res=await fetch(BASE_FILE+'?v='+Date.now(),{cache:'no-store'});
+    if(!res.ok)throw new Error('HTTP '+res.status);
+    const lm=res.headers.get('Last-Modified');
+    const parsed=await parseOrcamento(await res.arrayBuffer());
+    const ok=apply(parsed,`Base: <b>${BASE_FILE.split('/').pop()}</b>${lm?'<br>atualizada em '+dt(new Date(lm)):''}`);
+    showBanner(ok?'':'Não encontrei as fórmulas de orçado na aba “Dados” (linha 8). Usando os valores de orçado da última versão conhecida.','warn');
+  }catch(e){showBanner(`Não foi possível ler <b>${BASE_FILE}</b> (${esc(e.message)}). Mostrando a base incorporada.`,'warn');}
+}
+document.getElementById('fileIn').onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{const parsed=await parseOrcamento(await f.arrayBuffer());
+    const ok=apply(parsed,`Prévia: <b>${esc(f.name)}</b><br>arquivo local`);
+    showBanner(`<b>Prévia local</b> de “${esc(f.name)}” — só você está vendo. Para publicar para todos, envie este arquivo ao GitHub como <b>${BASE_FILE}</b>.`+(ok?'':' (Orçado não encontrado na planilha: usando a última versão conhecida.)'),'info');
+  }catch(err){showBanner('Erro ao ler a planilha: '+esc(err.message),'bad');}
+  e.target.value='';
 };
-
-
-
-  /* =========================
-     GOOGLE APPS SCRIPT
-     ========================= */
-
-  const url =
-    "https://script.google.com/macros/s/AKfycbwlRbJ7ZakaIMMuaYO9uCO_rOg1WXL68THKf3p6VLqwC7JZ9ECkZv0R0eeW00ucVz9g/exec";
-
-
-  try {
-
-
-    await fetch(url, {
-
-      method: "POST",
-
-      mode: "no-cors",
-
-      headers: {
-
-        "Content-Type":
-          "application/json"
-
-      },
-
-      body:
-        JSON.stringify(dadosEnviar)
-
-    });
-
-
-    /* =========================
-       TELA DE SUCESSO
-       ========================= */
-
-    document.body.innerHTML = `
-
-      <div style="
-        min-height:100vh;
-        display:flex;
-        justify-content:center;
-        align-items:center;
-        background:#f4f6f8;
-        font-family:Verdana,sans-serif;
-        padding:30px;
-      ">
-
-        <div style="
-          background:white;
-          max-width:700px;
-          width:100%;
-          border-radius:25px;
-          padding:60px;
-          box-shadow:0 0 25px rgba(0,0,0,0.08);
-          text-align:center;
-        ">
-
-          <img
-            src="Logo ASA.png"
-            style="width:300px; margin-bottom:5px;"
-          >
-
-          <h1 style="
-            color:#6A1B9A;
-            font-size:42px;
-            margin-bottom:10px;
-          ">
-            🎉 Inscrição realizada!
-          </h1>
-
-
-          <p style="
-            font-size:22px;
-            line-height:1.8;
-            color:#333;
-          ">
-
-            Parabéns,
-            <strong>${nome}</strong>!
-
-            <br><br>
-
-            Sua inscrição foi confirmada com sucesso.
-
-            <br><br>
-
-            Anote sua data de participação
-            e aguarde futuras orientações
-            da equipe de Ensino.
-
-          </p>
-
-
-          <div style="
-            margin-top:35px;
-            background:#eef5ff;
-            padding:25px;
-            border-radius:18px;
-            font-size:22px;
-            color:#1f3c5c;
-            font-weight:bold;
-          ">
-
-            📅 Sua participação será em:
-
-            <br><br>
-
-            ${dataParticipacao}
-
-            <br><br>
-
-            📍 Local: Cozinha Escola - RJ
-
-            <br><br>
-
-            Rua do Carmo, 75
-
-            <br>
-
-            Centro - Rio de Janeiro.
-
-          </div>
-
-
-        </div>
-
-      </div>
-
-    `;
-
-
-  }
-
-  catch (erro) {
-
-    console.log(erro);
-
-    alert(
-      "Erro ao enviar inscrição."
-    );
-
-  }
-
-}
-
+init();
 </script>
-
 </body>
 </html>
-
