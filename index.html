@@ -45,7 +45,7 @@ header.top .wrap{display:flex;align-items:center;gap:16px;padding-top:16px;paddi
 .section-h{display:flex;align-items:baseline;gap:12px;margin:30px 0 12px}
 .section-h h2{font-size:15px;margin:0;font-weight:650}
 .section-h span{color:var(--text-3);font-size:12.5px}
-.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:16px}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:16px}
 .kpi{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow)}
 .kpi .l{font-size:12px;color:var(--text-2);font-weight:500}
 .kpi .v{font-size:26px;font-weight:650;letter-spacing:-.02em;margin-top:4px;font-variant-numeric:tabular-nums}
@@ -262,7 +262,7 @@ const pct=(n,d=0)=>(n*100).toLocaleString('pt-BR',{minimumFractionDigits:d,maxim
 const brl=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
 const brl2=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const kbrl=n=>'R$ '+(n/1000).toLocaleString('pt-BR',{maximumFractionDigits:1})+' mil';
-const S={prog:"Consolidado",marca:"Conjunto"};
+const S={prog:"Gerencial",marca:"Conjunto"};
 const PROGS=["Gerencial","Operacional"];
 
 const root=document.documentElement;
@@ -274,7 +274,7 @@ function seg(id,key,opts,labels={}){
   el.innerHTML=opts.map(o=>`<button type="button" data-v="${o}" aria-pressed="${S[key]===o}">${CVAR[o]?`<i class="dot" style="background:var(${CVAR[o]})"></i>`:''}${labels[o]||SHORT[o]||o}</button>`).join('');
   el.onclick=e=>{const b=e.target.closest('button');if(!b)return;S[key]=b.dataset.v;[...el.children].forEach(c=>c.setAttribute('aria-pressed',c===b));render();};
 }
-seg('fProg','prog',["Consolidado","Gerencial","Operacional"],{Consolidado:"Gerencial + Operacional",Gerencial:"Escola Gerencial",Operacional:"Escola Operacional"});
+seg('fProg','prog',["Gerencial","Operacional"],{Gerencial:"Escola Gerencial",Operacional:"Escola Operacional"});
 seg('fMarca','marca',["Conjunto",...BR]);
 const progs=()=>S.prog==="Consolidado"?PROGS:[S.prog];
 const brands=()=>S.marca==="Conjunto"?BR:[S.marca];
@@ -351,10 +351,9 @@ function render(){
     ["Realizado",brl(Re),semMarca?`inclui ${brl(semMarca)} sem marca`:`${fmt(R.length)} lançamentos`],
     ["% utilizado",pct(U,1),`<span class="chip ${st[0]}">${st[1]}</span>`],
     [O-Re>=0?"Saldo disponível":"Excedente",brl(Math.abs(O-Re)),O-Re>=0?`${pct(1-U,1)} do orçamento livre`:`<span class="chip c-bad">✕ ${pct(U-1,1)} acima</span>`],
-    ["Ticket médio",brl(Re/(R.length||1)),`por lançamento · ${fmt(R.length)} no total`],
     ["Maior categoria",catArr[0]?catArr[0][0]:'—',catArr[0]?`${brl(catArr[0][1])} · ${pct(catArr[0][1]/Re)} do realizado`:'']
   ];
-  document.getElementById('kpis').innerHTML=K.map((k,i)=>`<div class="kpi"><div class="l">${k[0]}</div><div class="v${i===5?' sm':''}">${k[1]}</div><div class="s">${k[2]}</div></div>`).join('');
+  document.getElementById('kpis').innerHTML=K.map((k,i)=>`<div class="kpi"><div class="l">${k[0]}</div><div class="v${i===4?' sm':''}">${k[1]}</div><div class="s">${k[2]}</div></div>`).join('');
 
   /* bullet */
   bullet(document.getElementById('cBullet'),S.marca==="Conjunto"?BR.map(b=>({n:b,c:col(b),o:orc(ps,[b]),r:real(ps,[b])})):[...PROGS,"Consolidado"].map(p=>{const pp=p==="Consolidado"?PROGS:[p];return {n:p,c:col(S.marca),o:orc(pp,[S.marca]),r:real(pp,[S.marca])};}));
